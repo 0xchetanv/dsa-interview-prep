@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#0e1116" media="(prefers-color-scheme:dark)">
 <title>DSA interview prep</title>
 <meta name="description" content="Data structures and algorithms explained in simple English, with animations, tested Python code and interview questions.">
 <meta name="claude:search" content="A self-study course for data structures and algorithms interviews at senior to principal level. One in-depth page for each of 74 topics, from arrays to max flow, Bloom filters and rate limiting. Each page has the concept, a step-by-step animation, the problem it solves, when and why to use it, pros and cons, worked examples with tested Python code, critical thinking questions, interview questions and FAQs. Also has practice problems, flashcards, a timed mock interview, a pattern finder and study plans.">
@@ -14,6 +16,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *,::before,::after{box-sizing:border-box}*{min-width:0}
 html{scroll-padding-top:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button,a,summary,select{touch-action:manipulation}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{line-height:1.12;margin:0;text-wrap:balance}
 h1{font-size:clamp(32px,5vw,48px);font-weight:800;letter-spacing:-.02em;line-height:1.05}
@@ -64,7 +67,9 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px so
 /* lesson */
 .hero{background:var(--line);color:var(--on)}.hero p{font-size:19px;margin:12px 0 0;max-width:60ch}.hero a{color:inherit;font-weight:600}
 .hero h1{margin-top:8px}
-.steps{scrollbar-width:none;position:sticky;top:61px;z-index:3;background:var(--bg);border-bottom:1px solid var(--rule);display:flex;padding:10px max(5vw,16px) 6px;justify-content:safe center}
+.stepbar{position:sticky;top:61px;z-index:3;background:var(--bg);border-bottom:1px solid var(--rule);display:flex;align-items:center}.topics{display:none;flex:none;margin-left:max(3vw,12px);padding:4px 14px;font-size:15px}
+.topics+.steps{margin-left:8px}
+.steps{position:relative;scrollbar-width:none;flex:1;display:flex;padding:10px max(5vw,16px) 6px;justify-content:safe center}
 .steps button{position:relative;flex:1 0 104px;max-width:200px;white-space:nowrap;justify-content:center;border:0;border-radius:0;background:none!important;color:var(--soft);padding:26px 2px 4px;font-size:15px;font-weight:600;line-height:1.15;align-items:flex-start}
 .steps button::before{content:"";position:absolute;left:-50%;width:100%;top:11px;height:7px;background:var(--rule)}.steps button:first-child::before{display:none}
 .steps button::after{content:"";position:absolute;z-index:1;left:50%;top:5px;width:19px;height:19px;margin-left:-9.5px;border-radius:50%;background:var(--bg);border:4px solid var(--rule)}
@@ -75,7 +80,7 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px so
 .like{background:var(--panel);border-radius:18px;padding:clamp(20px,3vw,34px);margin:36px 0 0}.like p,.like li{font-size:clamp(17px,1.8vw,19px);line-height:1.55;max-width:66ch}.like p{margin:0}section>h2+.like{margin-top:0}
 .walk{list-style:none;padding:0;max-width:none;margin:16px 0 24px;border:2px solid var(--rule);border-radius:16px;overflow:hidden}.walk li{margin:0;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}.walk li+li{border-top:2px solid var(--rule)}.walk p{margin:0;padding:16px 20px;line-height:1.5}
 .pic{padding:18px 12px;height:100%;display:flex;flex-direction:column;gap:6px;justify-content:center;overflow-x:auto}.pic .line{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}.pic .cols-fit{display:grid;grid-template-columns:repeat(var(--n),max-content);gap:5px 4px;margin:0 auto}.pic .cell{min-width:32px;height:34px;font-size:14px}.pic .slot{background:none;border:2px dashed var(--rule)}.pic .bare{background:none;padding:0 2px;min-width:0;white-space:nowrap}
-@media(max-width:760px){.walk li{grid-template-columns:minmax(0,1fr)}.walk p{padding:12px 16px 16px}.pic{padding:16px 6px}.pic .cell{min-width:25px;height:30px;font-size:13px;padding:0 4px}.pic .bare{padding:0 1px}.pic .cols-fit{gap:5px 3px}}
+@media(max-width:900px){.walk li{grid-template-columns:minmax(0,1fr)}.walk p{padding:12px 16px 16px}.pic{padding:16px 6px}.pic .cell{min-width:25px;height:30px;font-size:13px;padding:0 4px}.pic .bare{padding:0 1px}.pic .cols-fit{gap:5px 3px}}
 .race{border:2px solid var(--rule);border-radius:18px;padding:clamp(18px,3vw,28px)}.race input{width:100%;padding:0;border:0;background:none;accent-color:var(--red)}
 .lane{margin:12px 0}.lane>div:first-child{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;margin-bottom:4px}.bar{height:26px;border-radius:7px;background:var(--panel);overflow:hidden}.bar i{display:block;height:100%;border-radius:7px;background:var(--red)}#bb{background:var(--green)}
 #rsay{font-weight:800;font-size:19px;margin:16px 0 4px}.race .soft{margin:0}
@@ -95,6 +100,7 @@ section{margin-bottom:72px;scroll-margin-top:140px}section>h2{font-size:clamp(28
 details{border-bottom:1px solid var(--rule)}
 summary{cursor:pointer;padding:13px 0;font-weight:600;list-style:none;display:flex;gap:12px;align-items:baseline}
 summary::-webkit-details-marker{display:none}summary::before{content:"+";font-weight:800;width:14px;flex:none;font-size:19px;line-height:1}details[open]>summary::before{content:"\2212"}
+details:not(.prob,.own)>summary{display:block;position:relative;padding-left:26px}details:not(.prob,.own)>summary::before{position:absolute;left:0;top:16px}
 details>.in{padding:0 0 14px 26px}
 .prob{border:2px solid var(--rule);border-radius:14px;padding:4px 18px;margin-bottom:12px;scroll-margin-top:130px}.prob>.in{padding-left:0}
 .prob>summary{font-size:18px;font-weight:700;flex-wrap:wrap}.prob>summary span{font-size:14px;font-weight:600;color:var(--soft)}
@@ -104,10 +110,10 @@ details>.in{padding:0 0 14px 26px}
 .quiz button{display:block;width:100%;text-align:left;border-radius:10px;border:2px solid var(--rule);font-weight:500;margin-bottom:8px}
 .quiz button.ok{border-color:var(--green);font-weight:700}.quiz button.no{border-color:var(--red)}.quiz button:disabled{opacity:1}
 /* visualizer */
-.viz{border:3px solid var(--ink);border-radius:18px;overflow:hidden;margin-bottom:44px}
+.viz{border:3px solid var(--ink);border-radius:18px;overflow:clip;margin-bottom:44px}
 .viz .ctl{display:flex;flex-wrap:wrap;gap:10px 14px;padding:14px 18px;align-items:end;background:var(--panel)}
 .viz label{font-size:14px;font-weight:600;flex:1 1 150px}.viz label input{display:block;width:100%;min-height:42px}
-.viz .ctl h2{flex:1 1 100%;margin:0;font-size:22px}.viz select{min-height:44px;padding:6px 10px}#vc{white-space:nowrap}
+.own{flex:1 1 100%;border:0}.own>summary{display:none}.own>div{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end}.viz .ctl h2{flex:1 1 100%;margin:0;font-size:22px}.viz select{min-height:44px;padding:6px 10px}#vc{white-space:nowrap}
 .split{display:grid;grid-template-columns:minmax(0,1fr)}.viz{container-type:inline-size}@container(min-width:620px){.split:not(.solo){grid-template-columns:minmax(0,1fr) 280px}.logic{border-left:2px solid var(--rule)}}
 .viz .stage{padding:18px;overflow-x:auto;min-height:230px}
 .logic{list-style:none;margin:0;padding:12px;font-size:15px}.logic li{margin:0 0 4px;max-width:none}.logic button{width:100%;justify-content:flex-start;text-align:left;border:2px solid transparent;border-radius:9px;font-weight:500;line-height:1.3;padding:7px 14px;min-height:40px;opacity:1}.logic button:not(:disabled){border-color:var(--rule);font-weight:600}.logic .run{background:var(--ink)!important;color:var(--bg);font-weight:700}.logic .bad{border-color:var(--red);text-decoration:line-through}
@@ -135,10 +141,32 @@ textarea{width:100%;min-height:150px;display:block}
 .week h3{margin:0;font-size:20px}.week label{display:flex;gap:10px;align-items:center;min-height:44px}.week input{width:22px;height:22px;min-height:0;accent-color:var(--green)}
 .msg{font-weight:600;min-height:26px}
 footer{border-top:1px solid var(--rule);color:var(--soft);font-size:15px}footer p{margin:0;max-width:none}
-@media(max-width:1180px){header{flex-wrap:wrap;position:static}#nav{order:3;flex-basis:100%;margin:0 -16px;padding:0 8px}#search{flex:1;width:auto}.side{top:84px}.steps{top:0}#results{top:0}section,.sub,.prob,details{scroll-margin-top:76px}}
+@media(max-width:1180px){header{flex-wrap:wrap;position:static}#nav{order:3;flex-basis:100%;margin:0 -16px;padding:0 8px}#search{flex:1;width:auto}.side{top:84px}.stepbar{top:0}#results{top:0}section,.sub,.prob,details{scroll-margin-top:76px}}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:700}.stack td:empty{display:none}.prob{padding:4px 12px}.vr>b{width:66px;font-size:13px}.steps{padding-inline:6px}.steps button{font-size:14px;flex-basis:118px}.viz .note{font-size:17px;min-height:108px}.foot button,.foot .btn{flex:1 1 auto}}
 @media(prefers-reduced-motion:no-preference){.bar i{transition:width .5s cubic-bezier(.3,.8,.3,1)}.logic button{transition:background .25s}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media(max-width:1079px){.topics{display:inline-flex}}
+.sheet{position:fixed;inset:0 auto 0 0;width:min(88vw,380px);height:100dvh;max-height:none;max-width:none;margin:0;border:0;padding:0 20px max(24px,env(safe-area-inset-bottom));background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain}.sheet::backdrop{background:#000a}
+.sheettop{position:sticky;top:0;z-index:1;background:var(--bg);display:flex;justify-content:space-between;align-items:center;padding:12px 0;font-size:20px;border-bottom:1px solid var(--rule)}.sheettop button{font-size:16px}.sheet .side{display:block;position:static;max-height:none;font-size:16px;padding-top:16px}.sheet .side a{padding:10px 0 10px 14px;min-height:44px}
+/* phones: menu at the bottom, picture first, controls under the thumb */
+@media(max-width:700px){
+:root{--tab:calc(56px + env(safe-area-inset-bottom))}body{padding-bottom:var(--tab)}
+#nav{position:fixed;z-index:6;left:0;right:0;bottom:0;height:var(--tab);margin:0;padding:0 4px env(safe-area-inset-bottom);gap:0;background:var(--bg);border-top:1px solid var(--rule);overflow:visible}
+#nav a{flex:1 1 0;padding:0;display:grid;place-items:center;font-size:14px;border:0;border-top:4px solid transparent;text-transform:capitalize}#nav a span{display:none}#nav a[aria-current]{border-color:var(--red);font-weight:800}
+body:has(#view input:not([type=range],[type=checkbox]):focus,textarea:focus,#search:focus) #nav{display:none}
+.brand{padding:8px 0}.band{padding-block:24px 32px}section{margin-bottom:52px}
+.group a{padding:9px 0;min-height:44px}.group a::before{top:10px}.group li:first-child::before{top:20px}.group li:last-child::before{bottom:calc(100% - 20px)}
+.viz{display:flex;flex-direction:column;border-width:2px;margin-inline:-6px}.viz .ctl{padding:12px 14px}.viz .ctl h2{font-size:19px}.viz .note{padding:12px 14px;min-height:92px;font-size:16px}.viz .stage{padding:14px;min-height:170px}.vr>b{left:-14px}
+.own>summary{display:flex;padding:8px 0 0;min-height:40px;font-size:15px}.own>div{padding:6px 0 4px}
+.split{order:1}.play{order:2;position:sticky;bottom:var(--tab);z-index:2;border-bottom:1px solid var(--rule)}.low{order:3}
+.viz .play{gap:6px 8px;padding:8px 10px}.play button{flex:1 1 auto;padding-inline:8px;font-size:15px;white-space:nowrap}#vc{font-size:14px}.viz input[type=range]{min-height:32px}
+.cell{min-width:34px;height:36px;font-size:14px}
+pre{font-size:13px;padding:14px}.code pre{padding-top:54px}.code button{min-height:40px}
+.tight tr{display:flex;flex-wrap:wrap;gap:0 14px;padding-block:8px}.tight td{display:block;padding:0;font-size:14px}.tight td::before{content:none}.tight td:first-child{flex:1 1 100%;font-size:17px;font-weight:700}.tight td:first-child a{display:block;padding:8px 0}
+.filters input{flex-basis:100%}.filters select{flex:1 1 40%;padding-inline:8px 4px}.card .row button,.card .row .btn{flex:1 1 auto}
+}
+@media(max-width:400px){.pic{padding-inline:3px}.pic .cell{min-width:21px;padding:0 2px;font-size:12px}.pic .bare{padding:0}.pic .cols-fit{gap:5px 2px}.pic .line{gap:3px}h1,h2,h3,p,li,td{overflow-wrap:break-word}}
+@media(max-width:350px),(max-width:700px) and (max-height:640px){.viz .play{gap:4px;padding:6px}.play button{padding-inline:4px;font-size:14px}.viz .play input[type=range]{display:none}#vc{flex:1 1 100%;text-align:center;line-height:1.2}.viz .note{min-height:70px;font-size:15px}.viz .ctl h2{font-size:17px}.viz .ctl{padding-block:8px}#nav a{font-size:13px}}
 
 </style>
 </head>
@@ -146,9 +174,9 @@ footer{border-top:1px solid var(--rule);color:var(--soft);font-size:15px}footer 
 <header>
   <a class="brand" href="#map">DSA interview prep</a>
   <nav class="scroll" id="nav" aria-label="Main">
-    <a href="#map">Map</a><a href="#practice">Practice</a><a href="#cards">Flashcards</a><a href="#mock">Mock interview</a><a href="#finder">Pattern finder</a><a href="#plan">Study plan</a>
+    <a href="#map">Map</a><a href="#practice">Practice</a><a href="#cards"><span>Flash</span>cards</a><a href="#mock">Mock<span> interview</span></a><a href="#finder"><span>Pattern </span>finder</a><a href="#plan"><span>Study </span>plan</a>
   </nav>
-  <input id="search" type="search" placeholder="Search topics and questions" aria-label="Search topics and questions" autocomplete="off">
+  <input id="search" type="search" placeholder="Search" aria-label="Search topics and questions" autocomplete="off">
 </header>
 <div id="results" hidden></div>
 <main id="view" tabindex="-1"></main>
@@ -899,7 +927,7 @@ let spy;
 function lessonView(l) {
   lesson = l; const nx = L[L.indexOf(l) + 1], parts = PARTS.map(([k, t, f]) => [k, t, f(l)]).filter(p => p[2]);
   view.innerHTML = `<div class="hero band" style="--line:${line(l.group)};--on:${on(l.group)}"><div class="wrap"><a href="#map">${LINE[l.group][0]}: ${l.group}</a><h1>${l.title}</h1><p>${l.summary}</p></div></div>
-  <nav class="steps scroll" style="--line:${line(l.group)}" aria-label="On this page" id="steps">${parts.map(([k, t]) => `<button data-a="jump" data-to="s-${k}">${t}</button>`).join('')}</nav>
+  <div class="stepbar"><button data-a="topics" class="topics">Topics</button><nav class="steps scroll" style="--line:${line(l.group)}" aria-label="On this page" id="steps">${parts.map(([k, t]) => `<button data-a="jump" data-to="s-${k}">${t}</button>`).join('')}</nav></div>
   <div class="band"><div class="cols"><nav class="side" aria-label="All topics">${SECTIONS.map(s => `<h2>${s}</h2>${inSection(s).map(([n, ls]) => `<b>${n}</b>${ls.map(x => `<a href="#${x.id}" style="--line:${line(n)}" class="${S.done[x.id] ? 'done' : ''}"${x === l ? ' aria-current="page"' : ''}>${x.short}</a>`).join('')}`).join('')}`).join('')}</nav><div id="part">${parts.map(([k, t, h]) => `<section id="s-${k}"><h2>${t}</h2>${h}</section>`).join('')}
   <div class="row foot"><button class="main" data-a="done" data-id="${l.id}">${S.done[l.id] ? 'Done. Mark as not done' : 'Mark topic as done'}</button>${nx ? `<a class="btn" href="#${nx.id}">Next topic: ${nx.short}</a>` : ''}</div></div></div></div>`;
   if (l.viz.length) startViz(l.viz[0]); race(); const cur = $('.side [aria-current]'), side = $('.side'); side.scrollTop = cur.offsetTop - side.offsetTop - 120; spyOn();
@@ -916,7 +944,7 @@ let V = null, timer = 0, speed = 1800, quiz = false, score = [0, 0];
 const hits = f => V.g.code.map(([, re], i) => re && re.test(f.note) ? i : -1).filter(i => i >= 0);
 function startViz(id) {
   const v = VIZ[id], g = GUIDE[id]; V = {id, v, g, k: 0, fr: []}; quiz = false; score = [0, 0];
-  $('#viz').innerHTML = `<div class="ctl"><h2>${v.title}</h2>${v.inputs.map(([t, d], i) => `<label>${esc(t)}<input id="vin${i}" value="${esc(d)}" autocomplete="off" spellcheck="false"></label>`).join('')}</div>
+  $('#viz').innerHTML = `<div class="ctl"><h2>${v.title}</h2><details class="own"${matchMedia('(max-width:700px)').matches ? '' : ' open'}><summary>Change the input</summary><div>${v.inputs.map(([t, d], i) => `<label>${esc(t)}<input id="vin${i}" value="${esc(d)}" autocomplete="off" autocapitalize="off" spellcheck="false"></label>`).join('')}</div></details></div>
   <div class="ctl play"><button data-a="vb" id="vb">Back</button><button class="main" data-a="vn" id="vn">Next step</button><button data-a="vp" id="vp">Play</button>${g.code.length ? '<button data-a="vq" id="vq" aria-pressed="false">Quiz me</button>' : ''}<input type="range" id="vr" min="0" value="0" aria-label="Step"><span id="vc"></span></div>
   <p class="note" id="vnote" aria-live="polite"></p>
   <div class="split${g.code.length ? '' : ' solo'}"><div class="stage" id="vstage" tabindex="0" aria-label="Animation. Use the left and right arrow keys."></div>${g.code.length ? `<ol class="logic" id="vlogic" aria-label="The rules">${g.code.map(([t], i) => `<li><button data-a="vline" data-i="${i}" style="padding-left:${t.startsWith(' ') ? 30 : 12}px">${esc(t.trim())}</button></li>`).join('')}</ol>` : ''}</div>
@@ -930,7 +958,7 @@ function computeViz() {
   catch (e) { V.fr = []; $('#vstage').innerHTML = ''; n.classList.add('err'); n.textContent = e.message; $('#vc').textContent = ''; ['#vb', '#vn', '#vp'].forEach(s => $(s).disabled = true); }
 }
 function paint(ms = 0, say = '') {
-  const f = V.fr[V.k], last = V.k === V.fr.length - 1, h = hits(f), ask = quiz && !last && hits(V.fr[V.k + 1]).length; paintFrame($('#vstage'), f, V.g.flat, ms);
+  const f = V.fr[V.k], last = V.k === V.fr.length - 1, h = hits(f), ask = quiz && !last && hits(V.fr[V.k + 1]).length; paintFrame($('#vstage'), f, V.g.flat, ms); follow();
   $('#vnote').textContent = say + f.note + (ask ? ' Which rule comes next? Choose it from the list.' : quiz && last ? ` The end. You got ${score[0]} of ${score[1]} right the first time.` : '');
   $('#vlogic')?.querySelectorAll('button').forEach((b, i) => { b.className = h.includes(i) && !ask ? 'run' : ''; b.disabled = !ask; }); V.ask = ask; V.miss = false;
   $('#vr').value = V.k; $('#vc').textContent = `Step ${V.k + 1} of ${V.fr.length}`; $('#vb').disabled = !V.k; $('#vn').disabled = last; $('#vp').disabled = false;
@@ -942,11 +970,16 @@ function play() { if (timer) return stop(); if (quiz) ACT.vq(); if (V.k === V.fr
 
 /* Practice */
 const F = {q: '', topic: '', level: '', st: ''};
+/* On a small screen a wide picture scrolls. Keep the active cell in view. */
+function follow() {
+  const s = $('#vstage'); if (s.scrollWidth <= s.clientWidth + 4) return; const b = s.getBoundingClientRect(), a = [...s.querySelectorAll('.vr .hot,.tree .hot')].map(x => x.getBoundingClientRect()); if (!a.length) return;
+  if (!a.some(r => r.left >= b.left + 80 && r.right <= b.right - 8)) s.scrollBy({left: a[0].left - b.left - b.width / 2, behavior: 'instant'});
+}
 function practiceView() {
   view.innerHTML = `<div class="band"><div class="wrap"><h1>Practice problems</h1><p class="lead">Every solution has been run against tests. Click a problem to open it on its topic page.</p><div class="filters"><input id="fq" type="search" placeholder="Filter by name or pattern" aria-label="Filter by name or pattern" value="${esc(F.q)}"><select id="ft" aria-label="Topic">${topicOpts(F.topic)}</select><select id="fl" aria-label="Level">${opts([['', 'All levels'], ['Easy', 'Easy'], ['Medium', 'Medium'], ['Hard', 'Hard']], F.level)}</select><select id="fs" aria-label="Status">${opts([['', 'Any status'], ['new', 'Not started'], ['again', 'Do again'], ['solved', 'Solved']], F.st)}</select><button data-a="random">Pick one for me</button></div><div id="plist"></div></div></div>`; listProblems();
 }
 const filtered = () => PROB.filter(p => (!F.topic || p.lesson.id === F.topic) && (!F.level || p.level === F.level) && (!F.st || (S.prob[p.id] || 'new') === F.st) && (p.name + ' ' + p.pattern).toLowerCase().includes(F.q.toLowerCase().trim()));
-function listProblems() { const a = filtered(); $('#plist').innerHTML = `<p>${a.length} of ${PROB.length} problems</p>` + (a.length ? `<div class="scroll"><table class="stack"><thead><tr><th>Problem</th><th>Level</th><th>Pattern</th><th>Topic</th><th>Status</th></tr></thead><tbody>${a.map(p => `<tr><td><a href="#${p.id}">${p.name}</a></td><td class="${p.level}">${p.level}</td><td>${p.pattern}</td><td>${p.lesson.short}</td><td>${statusText(S.prob[p.id])}</td></tr>`).join('')}</tbody></table></div>` : '<p>No problem matches. Remove a filter to see more.</p>'); }
+function listProblems() { const a = filtered(); $('#plist').innerHTML = `<p>${a.length} of ${PROB.length} problems</p>` + (a.length ? `<div class="scroll"><table class="stack tight"><thead><tr><th>Problem</th><th>Level</th><th>Pattern</th><th>Topic</th><th>Status</th></tr></thead><tbody>${a.map(p => `<tr><td><a href="#${p.id}">${p.name}</a></td><td class="${p.level}">${p.level}</td><td>${p.pattern}</td><td>${p.lesson.short}</td><td>${statusText(S.prob[p.id])}</td></tr>`).join('')}</tbody></table></div>` : '<p>No problem matches. Remove a filter to see more.</p>'); }
 
 /* Flashcards: a wrong answer returns today, a right one waits longer each time. */
 const GAP = [0, 1, 3, 7, 16, 35]; let cardTopic = '', cardKind = 'qa', card = null, shown = false;
@@ -999,6 +1032,7 @@ function search(q) {
 /* Routes */
 const VIEWS = {map: mapView, practice: practiceView, cards: cardsView, mock: mockView, finder: finderView, plan: planView}; let jumpTo = '';
 function route() {
+  $('dialog')?.close();
   stop(); clearInterval(tick); let h = location.hash.slice(1); const p = pById[h]; if (!VIEWS[h] && !byId[h] && !p) h = 'map';
   const l = p ? p.lesson : byId[h]; $$('#nav a').forEach(a => a.getAttribute('href') === '#' + h ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   l ? lessonView(l) : VIEWS[h](); const to = p ? document.getElementById(p.id) : jumpTo && document.getElementById(jumpTo); jumpTo = '';
@@ -1007,6 +1041,8 @@ function route() {
 const go = h => location.hash === '#' + h ? route() : location.hash = h;
 const copy = async (b, t) => { const old = b.textContent; try { await navigator.clipboard.writeText(t); b.textContent = 'Copied'; } catch { b.textContent = 'Select and copy'; } setTimeout(() => b.textContent = old, 1500); };
 const ACT = {
+  topics() { const d = document.createElement('dialog'); d.className = 'sheet'; d.setAttribute('aria-label', 'All topics'); d.innerHTML = `<div class="sheettop"><strong>All topics</strong><button data-a="shut">Close</button></div>${$('.side').outerHTML}`; document.body.append(d); d.onclose = () => d.remove(); d.onclick = e => { if (e.target === d || e.target.closest('.side a')) d.close(); }; d.showModal(); d.querySelector('[aria-current]')?.scrollIntoView({block: 'center', behavior: 'instant'}); },
+  shut(b) { b.closest('dialog').close(); },
   jump(b, e) { e.preventDefault(); document.getElementById(b.dataset.to).scrollIntoView(); },
   copy: b => copy(b, b.parentNode.querySelector('pre').textContent),
   prob(b) { const {id, v} = b.dataset; if (S.prob[id] === v) delete S.prob[id]; else S.prob[id] = v; save(); $$(`[data-a=prob][data-id="${id}"]`).forEach(x => x.setAttribute('aria-pressed', S.prob[id] === x.dataset.v)); $(`[data-st="${id}"]`).textContent = statusText(S.prob[id]); },

@@ -76,7 +76,7 @@ let spy;
 function lessonView(l) {
   lesson = l; const nx = L[L.indexOf(l) + 1], parts = PARTS.map(([k, t, f]) => [k, t, f(l)]).filter(p => p[2]);
   view.innerHTML = `<div class="hero band" style="--line:${line(l.group)};--on:${on(l.group)}"><div class="wrap"><a href="#map">${LINE[l.group][0]}: ${l.group}</a><h1>${l.title}</h1><p>${l.summary}</p></div></div>
-  <nav class="steps scroll" style="--line:${line(l.group)}" aria-label="On this page" id="steps">${parts.map(([k, t]) => `<button data-a="jump" data-to="s-${k}">${t}</button>`).join('')}</nav>
+  <div class="stepbar"><button data-a="topics" class="topics">Topics</button><nav class="steps scroll" style="--line:${line(l.group)}" aria-label="On this page" id="steps">${parts.map(([k, t]) => `<button data-a="jump" data-to="s-${k}">${t}</button>`).join('')}</nav></div>
   <div class="band"><div class="cols"><nav class="side" aria-label="All topics">${SECTIONS.map(s => `<h2>${s}</h2>${inSection(s).map(([n, ls]) => `<b>${n}</b>${ls.map(x => `<a href="#${x.id}" style="--line:${line(n)}" class="${S.done[x.id] ? 'done' : ''}"${x === l ? ' aria-current="page"' : ''}>${x.short}</a>`).join('')}`).join('')}`).join('')}</nav><div id="part">${parts.map(([k, t, h]) => `<section id="s-${k}"><h2>${t}</h2>${h}</section>`).join('')}
   <div class="row foot"><button class="main" data-a="done" data-id="${l.id}">${S.done[l.id] ? 'Done. Mark as not done' : 'Mark topic as done'}</button>${nx ? `<a class="btn" href="#${nx.id}">Next topic: ${nx.short}</a>` : ''}</div></div></div></div>`;
   if (l.viz.length) startViz(l.viz[0]); race(); const cur = $('.side [aria-current]'), side = $('.side'); side.scrollTop = cur.offsetTop - side.offsetTop - 120; spyOn();
@@ -93,7 +93,7 @@ let V = null, timer = 0, speed = 1800, quiz = false, score = [0, 0];
 const hits = f => V.g.code.map(([, re], i) => re && re.test(f.note) ? i : -1).filter(i => i >= 0);
 function startViz(id) {
   const v = VIZ[id], g = GUIDE[id]; V = {id, v, g, k: 0, fr: []}; quiz = false; score = [0, 0];
-  $('#viz').innerHTML = `<div class="ctl"><h2>${v.title}</h2>${v.inputs.map(([t, d], i) => `<label>${esc(t)}<input id="vin${i}" value="${esc(d)}" autocomplete="off" spellcheck="false"></label>`).join('')}</div>
+  $('#viz').innerHTML = `<div class="ctl"><h2>${v.title}</h2><details class="own"${matchMedia('(max-width:700px)').matches ? '' : ' open'}><summary>Change the input</summary><div>${v.inputs.map(([t, d], i) => `<label>${esc(t)}<input id="vin${i}" value="${esc(d)}" autocomplete="off" autocapitalize="off" spellcheck="false"></label>`).join('')}</div></details></div>
   <div class="ctl play"><button data-a="vb" id="vb">Back</button><button class="main" data-a="vn" id="vn">Next step</button><button data-a="vp" id="vp">Play</button>${g.code.length ? '<button data-a="vq" id="vq" aria-pressed="false">Quiz me</button>' : ''}<input type="range" id="vr" min="0" value="0" aria-label="Step"><span id="vc"></span></div>
   <p class="note" id="vnote" aria-live="polite"></p>
   <div class="split${g.code.length ? '' : ' solo'}"><div class="stage" id="vstage" tabindex="0" aria-label="Animation. Use the left and right arrow keys."></div>${g.code.length ? `<ol class="logic" id="vlogic" aria-label="The rules">${g.code.map(([t], i) => `<li><button data-a="vline" data-i="${i}" style="padding-left:${t.startsWith(' ') ? 30 : 12}px">${esc(t.trim())}</button></li>`).join('')}</ol>` : ''}</div>
@@ -107,7 +107,7 @@ function computeViz() {
   catch (e) { V.fr = []; $('#vstage').innerHTML = ''; n.classList.add('err'); n.textContent = e.message; $('#vc').textContent = ''; ['#vb', '#vn', '#vp'].forEach(s => $(s).disabled = true); }
 }
 function paint(ms = 0, say = '') {
-  const f = V.fr[V.k], last = V.k === V.fr.length - 1, h = hits(f), ask = quiz && !last && hits(V.fr[V.k + 1]).length; paintFrame($('#vstage'), f, V.g.flat, ms);
+  const f = V.fr[V.k], last = V.k === V.fr.length - 1, h = hits(f), ask = quiz && !last && hits(V.fr[V.k + 1]).length; paintFrame($('#vstage'), f, V.g.flat, ms); follow();
   $('#vnote').textContent = say + f.note + (ask ? ' Which rule comes next? Choose it from the list.' : quiz && last ? ` The end. You got ${score[0]} of ${score[1]} right the first time.` : '');
   $('#vlogic')?.querySelectorAll('button').forEach((b, i) => { b.className = h.includes(i) && !ask ? 'run' : ''; b.disabled = !ask; }); V.ask = ask; V.miss = false;
   $('#vr').value = V.k; $('#vc').textContent = `Step ${V.k + 1} of ${V.fr.length}`; $('#vb').disabled = !V.k; $('#vn').disabled = last; $('#vp').disabled = false;
@@ -119,11 +119,16 @@ function play() { if (timer) return stop(); if (quiz) ACT.vq(); if (V.k === V.fr
 
 /* Practice */
 const F = {q: '', topic: '', level: '', st: ''};
+/* On a small screen a wide picture scrolls. Keep the active cell in view. */
+function follow() {
+  const s = $('#vstage'); if (s.scrollWidth <= s.clientWidth + 4) return; const b = s.getBoundingClientRect(), a = [...s.querySelectorAll('.vr .hot,.tree .hot')].map(x => x.getBoundingClientRect()); if (!a.length) return;
+  if (!a.some(r => r.left >= b.left + 80 && r.right <= b.right - 8)) s.scrollBy({left: a[0].left - b.left - b.width / 2, behavior: 'instant'});
+}
 function practiceView() {
   view.innerHTML = `<div class="band"><div class="wrap"><h1>Practice problems</h1><p class="lead">Every solution has been run against tests. Click a problem to open it on its topic page.</p><div class="filters"><input id="fq" type="search" placeholder="Filter by name or pattern" aria-label="Filter by name or pattern" value="${esc(F.q)}"><select id="ft" aria-label="Topic">${topicOpts(F.topic)}</select><select id="fl" aria-label="Level">${opts([['', 'All levels'], ['Easy', 'Easy'], ['Medium', 'Medium'], ['Hard', 'Hard']], F.level)}</select><select id="fs" aria-label="Status">${opts([['', 'Any status'], ['new', 'Not started'], ['again', 'Do again'], ['solved', 'Solved']], F.st)}</select><button data-a="random">Pick one for me</button></div><div id="plist"></div></div></div>`; listProblems();
 }
 const filtered = () => PROB.filter(p => (!F.topic || p.lesson.id === F.topic) && (!F.level || p.level === F.level) && (!F.st || (S.prob[p.id] || 'new') === F.st) && (p.name + ' ' + p.pattern).toLowerCase().includes(F.q.toLowerCase().trim()));
-function listProblems() { const a = filtered(); $('#plist').innerHTML = `<p>${a.length} of ${PROB.length} problems</p>` + (a.length ? `<div class="scroll"><table class="stack"><thead><tr><th>Problem</th><th>Level</th><th>Pattern</th><th>Topic</th><th>Status</th></tr></thead><tbody>${a.map(p => `<tr><td><a href="#${p.id}">${p.name}</a></td><td class="${p.level}">${p.level}</td><td>${p.pattern}</td><td>${p.lesson.short}</td><td>${statusText(S.prob[p.id])}</td></tr>`).join('')}</tbody></table></div>` : '<p>No problem matches. Remove a filter to see more.</p>'); }
+function listProblems() { const a = filtered(); $('#plist').innerHTML = `<p>${a.length} of ${PROB.length} problems</p>` + (a.length ? `<div class="scroll"><table class="stack tight"><thead><tr><th>Problem</th><th>Level</th><th>Pattern</th><th>Topic</th><th>Status</th></tr></thead><tbody>${a.map(p => `<tr><td><a href="#${p.id}">${p.name}</a></td><td class="${p.level}">${p.level}</td><td>${p.pattern}</td><td>${p.lesson.short}</td><td>${statusText(S.prob[p.id])}</td></tr>`).join('')}</tbody></table></div>` : '<p>No problem matches. Remove a filter to see more.</p>'); }
 
 /* Flashcards: a wrong answer returns today, a right one waits longer each time. */
 const GAP = [0, 1, 3, 7, 16, 35]; let cardTopic = '', cardKind = 'qa', card = null, shown = false;
@@ -176,6 +181,7 @@ function search(q) {
 /* Routes */
 const VIEWS = {map: mapView, practice: practiceView, cards: cardsView, mock: mockView, finder: finderView, plan: planView}; let jumpTo = '';
 function route() {
+  $('dialog')?.close();
   stop(); clearInterval(tick); let h = location.hash.slice(1); const p = pById[h]; if (!VIEWS[h] && !byId[h] && !p) h = 'map';
   const l = p ? p.lesson : byId[h]; $$('#nav a').forEach(a => a.getAttribute('href') === '#' + h ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   l ? lessonView(l) : VIEWS[h](); const to = p ? document.getElementById(p.id) : jumpTo && document.getElementById(jumpTo); jumpTo = '';
@@ -184,6 +190,8 @@ function route() {
 const go = h => location.hash === '#' + h ? route() : location.hash = h;
 const copy = async (b, t) => { const old = b.textContent; try { await navigator.clipboard.writeText(t); b.textContent = 'Copied'; } catch { b.textContent = 'Select and copy'; } setTimeout(() => b.textContent = old, 1500); };
 const ACT = {
+  topics() { const d = document.createElement('dialog'); d.className = 'sheet'; d.setAttribute('aria-label', 'All topics'); d.innerHTML = `<div class="sheettop"><strong>All topics</strong><button data-a="shut">Close</button></div>${$('.side').outerHTML}`; document.body.append(d); d.onclose = () => d.remove(); d.onclick = e => { if (e.target === d || e.target.closest('.side a')) d.close(); }; d.showModal(); d.querySelector('[aria-current]')?.scrollIntoView({block: 'center', behavior: 'instant'}); },
+  shut(b) { b.closest('dialog').close(); },
   jump(b, e) { e.preventDefault(); document.getElementById(b.dataset.to).scrollIntoView(); },
   copy: b => copy(b, b.parentNode.querySelector('pre').textContent),
   prob(b) { const {id, v} = b.dataset; if (S.prob[id] === v) delete S.prob[id]; else S.prob[id] = v; save(); $$(`[data-a=prob][data-id="${id}"]`).forEach(x => x.setAttribute('aria-pressed', S.prob[id] === x.dataset.v)); $(`[data-st="${id}"]`).textContent = statusText(S.prob[id]); },
