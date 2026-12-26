@@ -10,7 +10,7 @@ There are 158 topic pages: 31 data structures, 41 algorithms, 39 on software des
 - `deep/*.md` - the in-depth part of every page: one block per page, starting with `=== id`
 - `content/*.md` - the first 26 lessons, with all practice problems, interview questions and quizzes
 - `design/*.md` - the pages on software design. One block holds the whole page. In `## Flow`, the first line names the parts, `A > B: call :: note` is a call and `A -> B: answer :: note` is an answer. The animation is drawn from it
-- `infra/*.md` - the pages on networking and cloud, in the same format as `design/`. Cloud names and limits were checked in December 2026
+- `infra/*.md` - the pages on networking and cloud, in the same format as `design/`. The main cloud limits and recent changes were checked in December 2026, not every detail
 - `parse.py` - joins both into pages. A section in `deep/` replaces the section with the same role in `content/`. It stops if a question or problem would be lost
 - `practice/1-structures.md`, `2-algorithms.md`, `3-new-topics.md` - more problems, most of them easy, with their checks. `checks.md` holds the checks of the older problems, `quiz.md` more quiz questions, and `other.md` JavaScript and C++ solutions
 - `asked` in `site/extras.json` - the topics marked "Very often" and "Often" asked in big companies. The build stops if a study plan misses one that is asked very often
