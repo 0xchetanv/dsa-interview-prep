@@ -159,6 +159,15 @@ GROUPS = [
      "chain command interpreter iterator mediator memento observer state strategy template visitor"),
     ("Software design", "Later patterns", "pink", "di repository mvc breaker"),
     ("Software design", "Design interviews", "ink", "lld"),
+    ("Networking", "How networks work", "blue", "netmodel ipaddr routing ethernet nat"),
+    ("Networking", "Protocols of the web", "violet", "tcp dns http tls"),
+    ("Networking", "Traffic and protection", "red", "loadbalancing cdn firewall"),
+    ("Networking", "Software-defined networking", "green", "sdn openflow overlay nfv servicemesh sdwan"),
+    ("Cloud services", "Cloud foundations", "ink", "cloudmodel regions aws azure gcp"),
+    ("Cloud services", "Compute", "amber", "vms containers serverless"),
+    ("Cloud services", "Storage and data", "blue", "objectstore blockfile sqldb nosqldb analytics"),
+    ("Cloud services", "Connect", "green", "cloudnet cloudedge messaging"),
+    ("Cloud services", "Secure and operate", "pink", "iam secrets observability iac resilience cloudcost"),
 ]
 QUIZ_MOVES = {("windows", 1): "twoptr", ("lists", 0): "fastslow", ("stacks", 0): "monostack", ("stacks", 1): "queue",
               ("btrees", 1): "lsm", ("ranges", 0): "fenwick", ("ranges", 1): "prefix", ("paths", 1): "bellman",
@@ -220,9 +229,9 @@ def parse_flow(text):
 
 
 def load_design():
-    """Reads design/*.md. One block holds a whole page: explanation, deep part, animation, quiz and problems."""
+    """Reads design/*.md and infra/*.md. One block holds a whole page: explanation, deep part, animation, quiz and problems."""
     pages, texts = [], {}
-    for path in sorted((ROOT / "design").glob("*.md")):
+    for path in [p for d in ("design", "infra") for p in sorted((ROOT / d).glob("*.md"))]:
         for name, block in blocks_of(path):
             head, *parts = re.split(r"^## ", block, flags=re.M)
             page = {"id": name, **{k.strip(): v.strip() for k, v in (l.split(":", 1) for l in head.strip().splitlines())}}

@@ -489,6 +489,60 @@
    "Object design interview",
    "lld",
    "Ask, objects, rules, code, extend"
+  ],
+  [
+   "A connection fails and you do not know where",
+   "Work up the layers",
+   "netmodel",
+   "Link, address, route, name, port, application"
+  ],
+  [
+   "Plan address ranges for a network",
+   "CIDR and subnets",
+   "ipaddr",
+   "No overlaps, room to grow"
+  ],
+  [
+   "\"What happens when you type a URL?\"",
+   "DNS, TCP, TLS, HTTP",
+   "dns",
+   "Walk the steps in order"
+  ],
+  [
+   "Change many network devices at once",
+   "Software-defined networking",
+   "sdn",
+   "One controller writes the rules"
+  ],
+  [
+   "Files, images, backups in the cloud",
+   "Object storage",
+   "objectstore",
+   "Cheap, durable, addressed by key"
+  ],
+  [
+   "Work that can happen later, or traffic spikes",
+   "Queue or topic",
+   "messaging",
+   "A buffer between sender and worker"
+  ],
+  [
+   "Short event-driven tasks, quiet most of the time",
+   "Serverless functions",
+   "serverless",
+   "Pay only when it runs"
+  ],
+  [
+   "\"Survive the loss of a region\"",
+   "Disaster recovery levels",
+   "resilience",
+   "Agree RPO and RTO first"
+  ],
+  [
+   "\"Who may access this?\"",
+   "Identity and access",
+   "iam",
+   "Least privilege, short-lived credentials"
   ]
  ],
  "plans": {
@@ -839,6 +893,78 @@
     "Day 14: a whole design interview",
     [
      "lld"
+    ]
+   ]
+  ],
+  "Cloud and network in 3 weeks": [
+   [
+    "Days 1-4: how networks work",
+    [
+     "netmodel",
+     "ipaddr",
+     "routing",
+     "ethernet",
+     "nat"
+    ]
+   ],
+   [
+    "Days 5-7: protocols and traffic",
+    [
+     "tcp",
+     "dns",
+     "http",
+     "tls",
+     "loadbalancing",
+     "cdn",
+     "firewall"
+    ]
+   ],
+   [
+    "Days 8-9: software-defined networking",
+    [
+     "sdn",
+     "openflow",
+     "overlay",
+     "nfv",
+     "servicemesh",
+     "sdwan"
+    ]
+   ],
+   [
+    "Days 10-12: cloud foundations and compute",
+    [
+     "cloudmodel",
+     "regions",
+     "aws",
+     "azure",
+     "gcp",
+     "vms",
+     "containers",
+     "serverless"
+    ]
+   ],
+   [
+    "Days 13-16: storage, data and connections",
+    [
+     "objectstore",
+     "blockfile",
+     "sqldb",
+     "nosqldb",
+     "analytics",
+     "cloudnet",
+     "cloudedge",
+     "messaging"
+    ]
+   ],
+   [
+    "Days 17-21: secure and operate",
+    [
+     "iam",
+     "secrets",
+     "observability",
+     "iac",
+     "resilience",
+     "cloudcost"
     ]
    ]
   ]

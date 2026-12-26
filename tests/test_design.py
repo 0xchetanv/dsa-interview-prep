@@ -1,4 +1,4 @@
-"""Runs the code of every design page and compares each printed line with the
+"""Runs the code of every design, network and cloud page and compares each printed line with the
 comment behind its print. In a loop, the expected lines are separated by " / "."""
 import io, re, sys, contextlib, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
@@ -9,7 +9,7 @@ def find(pages):
 
 def main():
     bad = prints = count = 0
-    for f in sorted(pathlib.Path("design").glob("*.md")):
+    for f in [p for d in ("design", "infra") for p in sorted(pathlib.Path(d).glob("*.md"))]:
         for part in re.split(r"(?m)^=== ", f.read_text())[1:]:
             pid = part.split("\n", 1)[0].strip()
             code = re.search(r"(?ms)^## Code\n.*?```python\n(.*?)```", part).group(1)
@@ -34,7 +34,7 @@ def main():
             prints += len(exp)
             if got != exp:
                 bad += 1; print(pid, "\n  got ", got, "\n  want", exp)
-    print(f"{count} design pages, {prints} printed lines checked, {bad} failures")
+    print(f"{count} pages, {prints} printed lines checked, {bad} failures")
     return bad
 
 if __name__ == "__main__":

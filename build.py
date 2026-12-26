@@ -184,7 +184,7 @@ def main():
     known = {l["id"] for l in lessons}
     asked = extras["asked"]["very"] + extras["asked"]["often"]
     assert len(asked) == len(set(asked)) and set(asked) <= set(known)
-    for plan, weeks in ((k, v) for k, v in extras["plans"].items() if not k.startswith("Design")):  # no plan may miss a topic that is asked very often
+    for plan, weeks in ((k, v) for k, v in extras["plans"].items() if not k.startswith(("Design", "Cloud"))):  # no plan may miss a topic that is asked very often
         assert set(extras["asked"]["very"]) <= {i for w in weeks for i in w[1]}, plan
     assert all(c[2] in known for c in extras["clues"]) and all(i in known for p in extras["plans"].values() for w in p for i in w[1])
     data = {"groups": [[section, name, colour] for section, name, colour, _ in GROUPS], "lessons": lessons, "languages": re.sub(r"(</?)h3>", r"\1h2>", markdown((ROOT / "site/languages.md").read_text(encoding="utf-8"))),
