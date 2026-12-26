@@ -153,6 +153,12 @@ def main():
     simple = json.loads((ROOT / "site/simple.json").read_text(encoding="utf-8"))
     measured = json.loads((ROOT / "site/measured.json").read_text(encoding="utf-8"))
     qa = lambda items: [{**({"id": x["id"]} if "id" in x else {}), "q": inline(x["q"]), "a": markdown(x["a"])} for x in items]
+    sources = {}
+    for line in (ROOT / "explain/sources.txt").read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            page, title, url = (x.strip() for x in line.split(" | "))
+            assert url.startswith("https://"), line
+            sources.setdefault(page, []).append([html.escape(title), html.escape(url)])
     lessons = []
     for l in load_pages():
         opener = {**{k: v for k, v in simple.get(l["id"], {}).items() if k not in l["hide"]}, **l["easy"]}
@@ -160,12 +166,13 @@ def main():
             opener[key] = simple[origin][key]
         problems = [{"id": slug(p["name"]), "name": p["name"], "level": p["level"], "pattern": p["pattern"],
                      **{k: inline(p[k].replace("\n", " ")) for k in ("ask", "hint", "approach", "cost", "followup")},
-                     "code": highlight(p["code"])} for p in l["problems"]]
+                     "code": highlight(p["code"]), **{k: p[k] for k in ("given", "starter", "checks")},
+                     **({"other": p["other"]} if "other" in p else {})} for p in l["problems"]]
         m = measured.get(l["id"])
         lessons.append({**{k: l[k] for k in ("id", "title", "group", "kind", "summary")},
                         "short": l["short"] or extras["short"][l["id"]], "aka": extras["aka"].get(l["id"], ""),
                         "viz": [v.strip() for v in l["viz"].split(",") if v.strip()], "easy": easy(opener), "explain": [[inline(t), explain(b)] for t, b in l["explain"]],
-                        "like": inline(l["like"]), "real": inline(l["real"]), **blocks(l),
+                        "like": inline(l["like"]), "real": inline(l["real"]), "sources": sources.get(l["id"], []), **blocks(l),
                         "measured": m and {**{k: inline(m[k]) for k in ("what", "say")}, "table": table(
                             [" | ".join(m["head"]), "", *(" | ".join(r) for r in m["rows"])])},
                         "problems": problems, "qa": qa(l["qa"]), "critical": qa(l["critical"]), "faq": qa(l["faq"]),
@@ -175,7 +182,8 @@ def main():
     assert len(ids) == len(set(ids)), "two problems share a name"
     known = {l["id"] for l in lessons}
     assert all(c[2] in known for c in extras["clues"]) and all(i in known for p in extras["plans"].values() for w in p for i in w[1])
-    data = {"groups": [[section, name, colour] for section, name, colour, _ in GROUPS], "lessons": lessons, **{k: extras[k] for k in ("clues", "plans", "rubric")}}
+    data = {"groups": [[section, name, colour] for section, name, colour, _ in GROUPS], "lessons": lessons, "languages": re.sub(r"(</?)h3>", r"\1h2>", markdown((ROOT / "site/languages.md").read_text(encoding="utf-8"))),
+            "harness": (ROOT / "site/harness.py").read_text(encoding="utf-8"), **{k: extras[k] for k in ("clues", "plans", "rubric")}}
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     page = (ROOT / "site/template.html").read_text(encoding="utf-8")
     for mark, text in (("/*CSS*/", (ROOT / "site/style.css").read_text(encoding="utf-8")),

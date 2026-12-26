@@ -1,4 +1,5 @@
 """Reads a lesson file from content/ into a dictionary. Used by build.py and the tests."""
+import ast
 import re
 from pathlib import Path
 
@@ -23,16 +24,76 @@ def parse_lesson(path):
                 q, a = item.split("\n", 1)
                 lesson["qa"].append({"q": q.strip(), "a": a.strip()})
         elif name == "Quiz":
-            for item in re.split(r"^\? ", text, flags=re.M)[1:]:
-                lines = item.strip().splitlines()
-                lesson["quiz"].append({
-                    "q": lines[0],
-                    "right": next(l[2:] for l in lines[1:] if l.startswith("* ")),
-                    "wrong": [l[2:] for l in lines[1:] if l.startswith("- ")],
-                    "why": next(l[2:] for l in lines[1:] if l.startswith("= "))})
+            lesson["quiz"] = parse_quiz(text)
         else:
             lesson["sections"].append({"name": name, "md": text.strip()})
     return lesson
+
+
+def parse_quiz(text):
+    out = []
+    for item in re.split(r"^\? ", text, flags=re.M)[1:]:
+        lines = item.strip().splitlines()
+        out.append({"q": lines[0], "right": next(l[2:] for l in lines[1:] if l.startswith("* ")),
+                    "wrong": [l[2:] for l in lines[1:] if l.startswith("- ")],
+                    "why": next(l[2:] for l in lines[1:] if l.startswith("= "))})
+    return out
+
+
+def blocks_of(path):
+    """Splits a file into its '=== name' blocks."""
+    parts = re.split(r"^=== ", (ROOT / path).read_text(encoding="utf-8"), flags=re.M)[1:]
+    return [(p.split("\n", 1)[0].strip(), p.split("\n", 1)[1]) for p in parts]
+
+
+def starter(code):
+    """The solution without its answer: names and arguments stay, small data classes stay complete."""
+    tree, out = ast.parse(code), []
+    lines = code.splitlines()
+    text = lambda n: "\n".join(lines[n.lineno - 1:n.end_lineno])
+    for n in tree.body:
+        if isinstance(n, ast.FunctionDef):
+            out.append(f"def {n.name}({ast.unparse(n.args)}):\n    # write your code here\n    pass")
+        elif isinstance(n, ast.ClassDef):
+            methods = [m for m in n.body if isinstance(m, ast.FunctionDef)]
+            if len(methods) == 1 and methods[0].name == "__init__" and len(tree.body) > 1:
+                out.append(text(n))
+            else:
+                out.append(f"class {n.name}:\n" + "\n\n".join(
+                    f"    def {m.name}({ast.unparse(m.args)}):\n        pass" for m in methods if m.name == "__init__" or m.name[0] != "_"))
+        elif isinstance(n, (ast.Import, ast.ImportFrom)):
+            out.append(text(n))
+    return "\n\n".join(out)
+
+
+def add_practice(pages):
+    """Adds practice/: more problems and quizzes, and checks that the page can run."""
+    index = {p["id"]: p for p in pages}
+    for name in ("1-structures", "2-algorithms", "3-new-topics"):
+        for page, text in blocks_of(f"practice/{name}.md"):
+            new = [parse_problem(p) for p in re.split(r"^### ", text, flags=re.M)[1:]]
+            index[page]["problems"] = new + index[page]["problems"]
+    for page, text in blocks_of("practice/quiz.md"):
+        index[page]["quiz"] = index[page]["quiz"] + parse_quiz(text)
+    problems = {q["name"]: q for p in pages for q in p["problems"]}
+    for name, text in blocks_of("practice/checks.md"):
+        problems[name]["checks"] = text.strip()
+    for name, text in blocks_of("practice/other.md"):
+        _, js, cpp = re.split(r"^(?:js|cpp)\n", text, flags=re.M)
+        problems[name]["other"] = {"js": js.strip(), "cpp": cpp.strip()}
+    for q in problems.values():
+        first, _, rest = q["checks"].partition("\n")
+        q["given"] = ""
+        if first.startswith("needs: "):                  # uses the code of another problem
+            q["given"], q["checks"] = problems[first[7:]]["code"], rest
+        elif "TreeNode" in q["code"] + q["checks"] and "class TreeNode" not in q["code"]:
+            q["given"] = ("class TreeNode:\n    def __init__(self, val, left=None, right=None):\n"
+                          "        self.val, self.left, self.right = val, left, right")
+        q["starter"] = starter(q["code"])
+    rank = {"Easy": 0, "Medium": 1, "Hard": 2}
+    for p in pages:
+        p["problems"].sort(key=lambda q: rank[q["level"]])
+        assert p["quiz"], (p["id"], "has no quiz")
 
 
 def parse_problem(text):
@@ -44,7 +105,7 @@ def parse_problem(text):
     statement, *tags = re.split(r"^@", rest, flags=re.M)
     problem["ask"] = statement.strip()
     for tag in tags:
-        key, value = tag.split(" ", 1)
+        key, value = tag.split(None, 1)
         problem[key] = value.strip()
     return problem
 
@@ -74,7 +135,7 @@ def load_explain():
 
 # The order of the whole site: section, group, colour, pages.
 GROUPS = [
-    ("Start here", "Method", "ink", "method complexity"),
+    ("Start here", "Method", "ink", "basics complexity method"),
     ("Data structures", "Arrays and lists", "red", "arrays matrix text lists dlist bitset"),
     ("Data structures", "Hash maps and sets", "amber", "hashing hashset lru"),
     ("Data structures", "Stacks, queues and heaps", "violet", "stacks queue deque heaps"),
@@ -82,13 +143,13 @@ GROUPS = [
     ("Data structures", "Indexes for text, ranges and places", "pink", "tries suffix ranges fenwick sparse itree spatial"),
     ("Data structures", "Graphs and connected groups", "green", "graphs unionfind"),
     ("Data structures", "Estimates in little memory", "ink", "prob hll cms"),
-    ("Algorithms", "Array and list techniques", "red", "prefix twoptr windows fastslow monostack"),
+    ("Algorithms", "Array and list techniques", "red", "prefix twoptr windows fastslow monostack sweep"),
     ("Algorithms", "Searching and sorting", "violet", "bsearch sorting quicksort quickselect countsort"),
     ("Algorithms", "Recursion and greedy", "amber", "backtracking greedy huffman"),
-    ("Algorithms", "Graph algorithms", "green", "bfs dfs topo scc paths astar bellman floyd mst maxflow"),
-    ("Algorithms", "Dynamic programming", "blue", "dp1 knapsack lis dp2 intervaldp bitdp treedp"),
+    ("Algorithms", "Graph algorithms", "green", "bfs dfs topo scc paths astar bellman floyd mst maxflow euler"),
+    ("Algorithms", "Dynamic programming", "blue", "dp1 knapsack lis dp2 intervaldp bitdp treedp digitdp"),
     ("Algorithms", "Text algorithms", "pink", "strings rabinkarp ahocorasick palindrome"),
-    ("Algorithms", "Bits, numbers and chance", "ink", "bits numbers reservoir"),
+    ("Algorithms", "Bits, numbers and chance", "ink", "bits numbers reservoir geometry"),
     ("Large systems", "Structures at scale", "red", "ring ratelimit concurrent scale"),
 ]
 QUIZ_MOVES = {("windows", 1): "twoptr", ("lists", 0): "fastslow", ("stacks", 0): "monostack", ("stacks", 1): "queue",
@@ -193,4 +254,5 @@ def load_pages():
     assert sorted(used) == sorted(f"{l}:{i}" for l, v in lessons.items() for i in range(len(v["qa"]))), "a question was lost"
     placed = [x["name"] for p in pages for x in p["problems"]]
     assert sorted(placed) == sorted(problems), (set(problems) - set(placed), [x for x in placed if placed.count(x) > 1])
+    add_practice(pages)
     return pages

@@ -1068,5 +1068,77 @@
    "Choose the split by the most important query",
    "Plan for hot keys and lost machines"
   ]
+ },
+ "basics": {
+  "words": [
+   [
+    "Variable",
+    "A name for a value"
+   ],
+   [
+    "List",
+    "Values in a row, with positions from 0"
+   ],
+   [
+    "Loop",
+    "Lines that run again and again"
+   ],
+   [
+    "Function",
+    "A piece of work with a name"
+   ],
+   [
+    "Recursion",
+    "A function that calls itself with a smaller task"
+   ]
+  ]
+ },
+ "sweep": {
+  "words": [
+   [
+    "Event",
+    "A moment in which something changes"
+   ],
+   [
+    "Range",
+    "A start and an end"
+   ]
+  ]
+ },
+ "euler": {
+  "words": [
+   [
+    "Circuit",
+    "A walk that ends where it started"
+   ],
+   [
+    "Degree",
+    "The number of roads at a place"
+   ]
+  ]
+ },
+ "digitdp": {
+  "words": [
+   [
+    "Tight",
+    "All digits so far are equal to those of the limit"
+   ],
+   [
+    "State",
+    "The few facts that matter for the rest"
+   ]
+  ]
+ },
+ "geometry": {
+  "words": [
+   [
+    "Cross product",
+    "A small formula: its sign means left, right or straight"
+   ],
+   [
+    "Convex hull",
+    "The outer border, like a rubber band around nails"
+   ]
+  ]
  }
 }

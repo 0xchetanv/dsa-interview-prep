@@ -1,0 +1,39 @@
+basics | The official Python tutorial | https://docs.python.org/3/tutorial/
+complexity | The player's own report on GTA Online | https://nee.lv/2021/02/28/How-I-cut-GTA-Online-loading-times-by-70/
+text | Joel Spolsky: Back to Basics | https://www.joelonsoftware.com/2001/12/11/back-to-basics/
+lists | Linked lists in the Linux kernel | https://docs.kernel.org/core-api/kernel-api.html
+dlist | Linked lists in the Linux kernel | https://docs.kernel.org/core-api/kernel-api.html
+lru | MySQL manual: the buffer pool | https://dev.mysql.com/doc/refman/8.4/en/innodb-buffer-pool.html
+deque | Java: work stealing in ForkJoinPool | https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ForkJoinPool.html
+bsearch | Git manual: git bisect | https://git-scm.com/docs/git-bisect
+sorting | Tim Peters describes Timsort | https://github.com/python/cpython/blob/main/Objects/listsort.txt
+quicksort | McIlroy: A Killer Adversary for Quicksort (PDF) | https://www.cs.dartmouth.edu/~doug/mdmspe.pdf
+backtracking | Cloudflare's report on the outage | https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/
+balanced | Linux kernel: the EEVDF scheduler | https://docs.kernel.org/scheduler/sched-eevdf.html
+trees | Java manual: TreeMap | https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/TreeMap.html
+treemap | Java manual: TreeMap | https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/TreeMap.html
+skiplist | Redis source code: skip list constants | https://github.com/redis/redis/blob/7.4/src/server.h
+tries | Size of the internet routing table today | https://bgp.potaroo.net/as2.0/bgp-active.html
+btrees | MySQL manual: structure of an index | https://dev.mysql.com/doc/refman/8.4/en/innodb-physical-structure.html
+lsm | Discord: How Discord Stores Trillions of Messages | https://discord.com/blog/how-discord-stores-trillions-of-messages
+fenwick | History of the Fenwick tree | https://en.wikipedia.org/wiki/Fenwick_tree
+itree | PostgreSQL manual: ranges that must not overlap | https://www.postgresql.org/docs/current/rangetypes.html
+spatial | Uber's H3 | https://h3geo.org/docs/
+spatial | Redis: GEOADD | https://redis.io/docs/latest/commands/geoadd/
+huffman | RFC 1951: the DEFLATE format | https://www.rfc-editor.org/rfc/rfc1951
+scc | Broder and others: Graph structure in the web | https://ccs.neu.edu/home/vip/teach/IRcourse/4_webgraph/notes/www9%20paper.html
+paths | RFC 2328: OSPF | https://www.rfc-editor.org/rfc/rfc2328
+bellman | RFC 2453: RIP | https://www.rfc-editor.org/rfc/rfc2453
+mst | Biography of Otakar Borůvka | https://mathshistory.st-andrews.ac.uk/Biographies/Boruvka/
+maxflow | Schrijver: history of the maximum flow problem (PDF) | https://homepages.cwi.nl/~lex/files/histtrpclean.pdf
+euler | The seven bridges of Königsberg | https://en.wikipedia.org/wiki/Seven_Bridges_of_K%C3%B6nigsberg
+lis | Vue source code: look for getSequence | https://github.com/vuejs/core/blob/main/packages/runtime-core/src/renderer.ts
+dp2 | Git manual: git diff and its algorithms | https://git-scm.com/docs/git-diff
+rabinkarp | The rsync algorithm | https://rsync.samba.org/tech_report/
+suffix | Bowtie 2 | https://github.com/BenLangmead/bowtie2
+prob | RocksDB: Bloom filters | https://github.com/facebook/rocksdb/wiki/RocksDB-Bloom-Filter
+hll | Redis manual: HyperLogLog | https://redis.io/docs/latest/develop/data-types/probabilistic/hyperloglogs/
+cms | Caffeine: how it measures popularity | https://github.com/ben-manes/caffeine/wiki/Efficiency
+ring | Amazon: the Dynamo paper (PDF) | https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf
+ratelimit | API Gateway: limits | https://docs.aws.amazon.com/apigateway/latest/developerguide/limits.html
+scale | Discord: How Discord Stores Trillions of Messages | https://discord.com/blog/how-discord-stores-trillions-of-messages

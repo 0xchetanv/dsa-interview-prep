@@ -387,6 +387,30 @@
    "Bitset",
    "bitset",
    "64 items per operation"
+  ],
+  [
+   "How many at the same time, or the busiest moment",
+   "Sweep line",
+   "sweep",
+   "Only starts and ends change the answer"
+  ],
+  [
+   "Use every road, ticket or edge exactly once",
+   "Euler path",
+   "euler",
+   "Count the odd places first"
+  ],
+  [
+   "How many numbers up to a huge N have this property?",
+   "Digit DP",
+   "digitdp",
+   "Many beginnings have the same future"
+  ],
+  [
+   "Left or right, inside a shape, outer border",
+   "Cross product, convex hull",
+   "geometry",
+   "One exact formula, no angles"
   ]
  ],
  "plans": {
@@ -394,6 +418,7 @@
    [
     "Foundations",
     [
+     "basics",
      "method",
      "complexity",
      "arrays",
@@ -416,7 +441,8 @@
      "stacks",
      "queue",
      "deque",
-     "monostack"
+     "monostack",
+     "sweep"
     ]
    ],
    [
@@ -471,7 +497,8 @@
      "dp2",
      "intervaldp",
      "bitdp",
-     "treedp"
+     "treedp",
+     "digitdp"
     ]
    ],
    [
@@ -482,9 +509,11 @@
      "bellman",
      "floyd",
      "maxflow",
+     "euler",
      "bits",
      "bitset",
      "numbers",
+     "geometry",
      "strings",
      "rabinkarp",
      "ahocorasick",
@@ -510,6 +539,7 @@
    [
     "Foundations and linear tools",
     [
+     "basics",
      "method",
      "complexity",
      "arrays",
@@ -527,7 +557,8 @@
      "stacks",
      "queue",
      "deque",
-     "monostack"
+     "monostack",
+     "sweep"
     ]
    ],
    [
@@ -710,6 +741,11 @@
   "unionfind": "disjoint set, DSU",
   "prob": "maybe in the set?",
   "hll": "count different items",
-  "cms": "most frequent items"
+  "cms": "most frequent items",
+  "basics": "Python in 20 minutes",
+  "sweep": "events, line sweep",
+  "euler": "Hierholzer, every edge once",
+  "digitdp": "count numbers up to N",
+  "geometry": "convex hull, cross product"
  }
 }

@@ -1535,6 +1535,69 @@ def _(g):
     assert sorted(grid.near(2.4, 1.6, 1)) == ["Ana", "Cho"] and grid.checked == 3
 
 
+@covers("basics")
+def _(g):
+    assert g["count_words"]("the cat and the dog") == {"the": 2, "cat": 1, "and": 1, "dog": 1} and g["countdown"](3) == [3, 2, 1, "go"]
+
+
+@covers("sweep")
+def _(g):
+    for _ in range(300):
+        rs = [(a, a + random.randint(1, 6)) for a in ints(random.randint(0, 8), 0, 15)]
+        inside = [sum(a <= t < b for a, b in rs) for t in range(25)]
+        assert g["busiest"](rs) == max(inside) and g["covered"](rs) == sum(x > 0 for x in inside)
+        free = [t for a, b in g["free_times"]([rs[::2], rs[1::2]], 2, 18) for t in range(a, b)]
+        assert free == [t for t in range(2, 18) if not inside[t]]
+    assert g["busiest"]([(9, 12), (10, 11), (11, 14)]) == 2
+
+
+@covers("euler")
+def _(g):
+    def possible(roads):
+        def go(at, left):
+            return not left or any(go(b if a == at else a, left[:i] + left[i + 1:]) for i, (a, b) in enumerate(left) if at in (a, b))
+        return any(go(p, roads) for r in roads for p in r)
+    for _ in range(400):
+        roads = [tuple(ints(2, 0, 3)) for _ in range(random.randint(1, 6))]
+        path = g["euler_path"](roads)
+        assert (path is not None) == possible(roads), roads
+        if path:
+            assert Counter(tuple(sorted(e)) for e in zip(path, path[1:])) == Counter(tuple(sorted(r)) for r in roads)
+    assert g["euler_path"]([("A", "B"), ("B", "C"), ("C", "A"), ("C", "D")]) == ["C", "A", "B", "C", "D"] and g["euler_path"]([]) == []
+
+
+@covers("digitdp")
+def _(g):
+    for n in [0, 9, 10, 25, 325, *ints(12, 1, 6000)]:
+        for s in (0, 5, 10):
+            assert g["count_digit_sum"](n, s) == sum(sum(map(int, str(x))) == s for x in range(n + 1))
+        for bad in (1, 4, 9):
+            assert g["count_without"](n, bad) == sum(str(bad) not in str(x) for x in range(1, n + 1))
+    assert g["count_digit_sum"](25, 5) == 3
+    ways = [1] + [0] * 9
+    for _ in range(12):                               # the claim about customer numbers
+        ways = [sum(ways[(r - d) % 10] for d in range(10)) for r in range(10)]
+    assert ways[0] == 10 ** 11
+
+
+@covers("geometry")
+def _(g):
+    turn, hull = g["turn"], g["hull"]
+    for _ in range(300):
+        ps = [tuple(ints(2, 0, 8)) for _ in range(random.randint(3, 12))]
+        h = hull(ps)
+        if len(h) < 3:
+            continue
+        sides = list(zip(h, h[1:] + h[:1]))
+        assert all(turn(a, b, p) >= 0 for a, b in sides for p in ps) and set(h) <= set(ps)
+        assert all(turn(a, b, c) > 0 for (a, b), (_, c) in zip(sides, sides[1:] + sides[:1]))
+        p = (random.uniform(-1, 9), random.uniform(-1, 9))
+        assert g["inside"](h, p) == all(turn(a, b, p) > 0 for a, b in sides)
+        assert abs(g["area"](h) - sum(turn(h[0], a, b) for a, b in sides) / 2) < 1e-9
+    assert hull([(0, 0), (2, 1), (4, 0), (4, 4), (0, 4)]) == [(0, 0), (4, 0), (4, 4), (0, 4)]
+    assert (turn((0, 0), (4, 0), (4, 3)), turn((0, 0), (4, 0), (4, -2))) == (12, -8)
+
+
 def main():
     random.seed(2024)
     need = {i for i, p in PAGES.items() if p["code"]}
