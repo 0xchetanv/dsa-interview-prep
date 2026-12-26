@@ -1,0 +1,663 @@
+{
+ "arrays": {
+  "what": "One million appends with three growth factors.",
+  "head": [
+   "Growth factor",
+   "Copies per item",
+   "Theory, about",
+   "Most free space"
+  ],
+  "rows": [
+   [
+    "1.125",
+    "8.68",
+    "8.00",
+    "11%"
+   ],
+   [
+    "1.5",
+    "2.01",
+    "2.00",
+    "33%"
+   ],
+   [
+    "2",
+    "1.05",
+    "1.00",
+    "50%"
+   ]
+  ],
+  "say": "A larger factor copies less and wastes more. No factor wins on both."
+ },
+ "hashing": {
+  "what": "Linear probing in a table with 131,072 slots.",
+  "head": [
+   "How full",
+   "Probes, key found",
+   "Theory",
+   "Probes, key missing",
+   "Theory"
+  ],
+  "rows": [
+   [
+    "50%",
+    "1.5",
+    "1.5",
+    "2.4",
+    "2.5"
+   ],
+   [
+    "75%",
+    "2.5",
+    "2.5",
+    "8.4",
+    "8.5"
+   ],
+   [
+    "90%",
+    "5.5",
+    "5.5",
+    "54.7",
+    "50.5"
+   ]
+  ],
+  "say": "Missing keys get slow long before the table is full. That is why tables resize early."
+ },
+ "lru": {
+  "what": "Hit rate of a cache with 100 places, 30,000 requests.",
+  "head": [
+   "Requests",
+   "FIFO",
+   "LRU",
+   "Best possible"
+  ],
+  "rows": [
+   [
+    "Some items are popular",
+    "45%",
+    "50%",
+    "69%"
+   ],
+   [
+    "A loop over 101 items",
+    "0%",
+    "0%",
+    "99%"
+   ]
+  ],
+  "say": "LRU is better than FIFO for popular items. A loop that is one item too long gives LRU no hits at all."
+ },
+ "sorting": {
+  "what": "Comparisons for random data, divided by the theoretical minimum.",
+  "head": [
+   "Items",
+   "Our merge sort",
+   "Python's sort",
+   "Python's sort on sorted data"
+  ],
+  "rows": [
+   [
+    "1,000",
+    "1.02",
+    "1.01",
+    "999"
+   ],
+   [
+    "10,000",
+    "1.04",
+    "1.01",
+    "9,999"
+   ],
+   [
+    "50,000",
+    "1.04",
+    "1.01",
+    "49,999"
+   ]
+  ],
+  "say": "Both are within a few percent of the minimum. On sorted input Python's sort needs only n - 1 comparisons."
+ },
+ "quicksort": {
+  "what": "Items looked at while sorting 20,000 items, with three-way partition. Runs stop at 30 million.",
+  "head": [
+   "Input",
+   "First item as pivot",
+   "Depth",
+   "Random pivot",
+   "Depth"
+  ],
+  "rows": [
+   [
+    "Random",
+    "343,460",
+    "36",
+    "336,427",
+    "30"
+   ],
+   [
+    "Already sorted",
+    "over 30,002,420",
+    "1561",
+    "345,420",
+    "34"
+   ],
+   [
+    "Only 4 different values",
+    "39,923",
+    "4",
+    "50,050",
+    "5"
+   ]
+  ],
+  "say": "On random data both look the same. On sorted data the first-item pivot becomes quadratic."
+ },
+ "quickselect": {
+  "what": "Average work over 30 runs with 20,000 items.",
+  "head": [
+   "Rank",
+   "Measured",
+   "Theory"
+  ],
+  "rows": [
+   [
+    "Median",
+    "3.22 n",
+    "3.39 n"
+   ],
+   [
+    "99th percentile",
+    "2.07 n",
+    "2.11 n"
+   ]
+  ],
+  "say": "Linear, as expected. A sort needs about 14 n comparisons here."
+ },
+ "trees": {
+  "what": "A plain search tree, filled in random and in sorted order.",
+  "head": [
+   "Keys",
+   "Average depth, random",
+   "Height, random",
+   "Height, sorted input",
+   "Best possible height"
+  ],
+  "rows": [
+   [
+    "1,000",
+    "12.1",
+    "23",
+    "1,000",
+    "10"
+   ],
+   [
+    "10,000",
+    "16.3",
+    "31",
+    "10,000",
+    "14"
+   ],
+   [
+    "100,000",
+    "21.2",
+    "43",
+    "100,000",
+    "17"
+   ]
+  ],
+  "say": "Random order gives a good tree without any balancing. Sorted order gives a list."
+ },
+ "balanced": {
+  "what": "Height of our AVL tree.",
+  "head": [
+   "Keys",
+   "Sorted input",
+   "Random input",
+   "Best possible",
+   "AVL limit"
+  ],
+  "rows": [
+   [
+    "1,000",
+    "10",
+    "12",
+    "10",
+    "14"
+   ],
+   [
+    "10,000",
+    "14",
+    "16",
+    "14",
+    "18"
+   ],
+   [
+    "30,000",
+    "15",
+    "18",
+    "15",
+    "21"
+   ]
+  ],
+  "say": "The tree stays close to the best possible height, even for sorted input."
+ },
+ "skiplist": {
+  "what": "20,000 keys, 3,000 searches.",
+  "head": [
+   "p",
+   "Links per item",
+   "Theory",
+   "Steps per search",
+   "Theory, about"
+  ],
+  "rows": [
+   [
+    "0.5",
+    "1.99",
+    "2.00",
+    "29.3",
+    "28.6"
+   ],
+   [
+    "0.25",
+    "1.34",
+    "1.33",
+    "27.0",
+    "28.6"
+   ]
+  ],
+  "say": "p = 1/4 needs a third less memory, and searches cost about the same."
+ },
+ "heaps": {
+  "what": "Swaps per item to make a heap.",
+  "head": [
+   "Items",
+   "Build, falling input",
+   "Push one by one, falling",
+   "Build, random",
+   "Push one by one, random"
+  ],
+  "rows": [
+   [
+    "1,000",
+    "0.99",
+    "7.99",
+    "0.76",
+    "1.29"
+   ],
+   [
+    "100,000",
+    "1.00",
+    "14.69",
+    "0.74",
+    "1.28"
+   ]
+  ],
+  "say": "Building never needs more than one swap per item. Pushing costs log n per item in the worst case, but only about 1.3 on random data."
+ },
+ "btrees": {
+  "what": "200,000 random keys with at most 99 keys per node.",
+  "head": [
+   "Structure",
+   "Levels to read",
+   "Nodes",
+   "How full"
+  ],
+  "rows": [
+   [
+    "B-tree",
+    "3",
+    "2,925",
+    "69%"
+   ],
+   [
+    "Perfect binary tree",
+    "18",
+    "200,000",
+    "100%"
+   ]
+  ],
+  "say": "Few levels, and pages about 69% full, as theory says for random inserts."
+ },
+ "lsm": {
+  "what": "Our small LSM tree, 20,000 writes, 100 keys in memory.",
+  "head": [
+   "Files allowed before a merge",
+   "Times each key is written",
+   "Files to check per read"
+  ],
+  "rows": [
+   [
+    "1",
+    "101.5",
+    "1.0"
+   ],
+   [
+    "3",
+    "34.5",
+    "2.0"
+   ],
+   [
+    "9",
+    "12.5",
+    "5.0"
+   ]
+  ],
+  "say": "Fewer files make reads cheap and writes expensive. This is the RUM trade-off in three lines."
+ },
+ "bfs": {
+  "what": "Random network with 40,000 nodes and 8 links per node, average of 25 searches.",
+  "head": [
+   "Search",
+   "Nodes expanded"
+  ],
+  "rows": [
+   [
+    "From one end",
+    "22,710"
+   ],
+   [
+    "From both ends",
+    "106"
+   ]
+  ],
+  "say": "Two small circles are much cheaper than one large one."
+ },
+ "astar": {
+  "what": "A 200 x 200 grid, 20% walls, target 80 cells away.",
+  "head": [
+   "Estimate",
+   "Path length",
+   "Nodes opened"
+  ],
+  "rows": [
+   [
+    "No estimate (Dijkstra)",
+    "96",
+    "13,113"
+   ],
+   [
+    "Manhattan distance (A*)",
+    "96",
+    "952"
+   ],
+   [
+    "Manhattan x 1.5 (weighted A*)",
+    "98",
+    "170"
+   ]
+  ],
+  "say": "A good estimate opens far fewer nodes. The weighted version may return a slightly longer path."
+ },
+ "unionfind": {
+  "what": "16,384 items joined in a chain, then one find per item.",
+  "head": [
+   "Improvement",
+   "Steps per find"
+  ],
+  "rows": [
+   [
+    "Neither",
+    "8,191.50"
+   ],
+   [
+    "Union by size",
+    "1.00"
+   ],
+   [
+    "Path halving",
+    "2.47"
+   ],
+   [
+    "Both",
+    "1.00"
+   ]
+  ],
+  "say": "Each improvement alone already removes the long chains."
+ },
+ "lis": {
+  "what": "Random orders, average of 20 runs.",
+  "head": [
+   "Items",
+   "Length of the LIS",
+   "2 x sqrt(n)"
+  ],
+  "rows": [
+   [
+    "100",
+    "16.6",
+    "20"
+   ],
+   [
+    "1,000",
+    "57.8",
+    "63"
+   ],
+   [
+    "10,000",
+    "193.3",
+    "200"
+   ]
+  ],
+  "say": "Even pure noise has a long rising sequence. The real value stays a little below the formula."
+ },
+ "huffman": {
+  "what": "Average bits per letter. Plain text uses 8.",
+  "head": [
+   "Data",
+   "Entropy (the limit)",
+   "Huffman"
+  ],
+  "rows": [
+   [
+    "English-like text",
+    "4.74",
+    "4.78"
+   ],
+   [
+    "Random bytes",
+    "8.00",
+    "8.00"
+   ],
+   [
+    "99% the same letter",
+    "0.08",
+    "1.00"
+   ]
+  ],
+  "say": "Nearly perfect for text, useless for random data, and far from the limit when one letter dominates."
+ },
+ "prob": {
+  "what": "20,000 keys, then 60,000 questions about keys that are not there.",
+  "head": [
+   "Bits per key",
+   "Hashes",
+   "False positives",
+   "Theory",
+   "With 4 times the planned keys"
+  ],
+  "rows": [
+   [
+    "4.8",
+    "3",
+    "9.92%",
+    "10.04%",
+    "77%"
+   ],
+   [
+    "9.6",
+    "7",
+    "1.02%",
+    "1.00%",
+    "68%"
+   ],
+   [
+    "14.4",
+    "10",
+    "0.10%",
+    "0.10%",
+    "53%"
+   ]
+  ],
+  "say": "The formula is precise. An overfull filter fails silently."
+ },
+ "hll": {
+  "what": "60,000 different items, 12 runs for each size.",
+  "head": [
+   "Registers",
+   "Typical error",
+   "Theory"
+  ],
+  "rows": [
+   [
+    "1,024",
+    "4.20%",
+    "3.25%"
+   ],
+   [
+    "4,096",
+    "1.16%",
+    "1.62%"
+   ],
+   [
+    "16,384",
+    "0.78%",
+    "0.81%"
+   ]
+  ],
+  "say": "Four times the memory halves the error. With only 12 runs, the measured values are rough."
+ },
+ "cms": {
+  "what": "100,000 events, 565 different items, 4 rows x 500 counters.",
+  "head": [
+   "Item",
+   "True count",
+   "Plain sketch",
+   "Conservative update"
+  ],
+  "rows": [
+   [
+    "Most frequent",
+    "50,022",
+    "50,023",
+    "50,022"
+   ],
+   [
+    "Second",
+    "16,430",
+    "16,430",
+    "16,430"
+   ],
+   [
+    "Third",
+    "8,324",
+    "8,324",
+    "8,324"
+   ],
+   [
+    "A rare one",
+    "1",
+    "2",
+    "2"
+   ]
+  ],
+  "say": "Frequent items are measured well. For a rare item the noise is larger than the count."
+ },
+ "ring": {
+  "what": "20 servers. Load of the busiest server, where 1.00 is a fair share.",
+  "head": [
+   "Points per server",
+   "Busiest server"
+  ],
+  "rows": [
+   [
+    "1",
+    "4.09"
+   ],
+   [
+    "10",
+    "1.63"
+   ],
+   [
+    "100",
+    "1.21"
+   ],
+   [
+    "1,000",
+    "1.05"
+   ]
+  ],
+  "say": "With one point per server, someone gets several times the fair share."
+ },
+ "reservoir": {
+  "what": "120,000 shuffles of three cards. Every order should appear in 16.7% of them.",
+  "head": [
+   "Order",
+   "Fisher-Yates",
+   "Swap with any position"
+  ],
+  "rows": [
+   [
+    "123",
+    "16.7%",
+    "14.9%"
+   ],
+   [
+    "132",
+    "16.6%",
+    "18.6%"
+   ],
+   [
+    "213",
+    "16.8%",
+    "18.4%"
+   ],
+   [
+    "231",
+    "16.6%",
+    "18.5%"
+   ],
+   [
+    "312",
+    "16.8%",
+    "14.9%"
+   ],
+   [
+    "321",
+    "16.5%",
+    "14.7%"
+   ]
+  ],
+  "say": "The second version looks fine in a code review, and it is unfair."
+ },
+ "queue": {
+  "what": "Simulated queue with one worker, 400,000 jobs. Waiting time compared with the time of one job.",
+  "head": [
+   "How busy",
+   "Average wait",
+   "Theory"
+  ],
+  "rows": [
+   [
+    "50%",
+    "1.0 x",
+    "1.0 x"
+   ],
+   [
+    "80%",
+    "4.0 x",
+    "4.0 x"
+   ],
+   [
+    "90%",
+    "9.0 x",
+    "9.0 x"
+   ],
+   [
+    "95%",
+    "21.7 x",
+    "19.0 x"
+   ]
+  ],
+  "say": "Between 80% and 95% busy, the wait grows about five times."
+ }
+}

@@ -1,0 +1,196 @@
+"""Reads a lesson file from content/ into a dictionary. Used by build.py and the tests."""
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+
+
+def parse_lesson(path):
+    head, body = path.read_text(encoding="utf-8").split("\n---\n", 1)
+    title, *fields = head.strip().splitlines()
+    lesson = {"title": title.lstrip("# ").strip(), "viz": ""}
+    for line in fields:
+        key, value = line.split(":", 1)
+        lesson[key.strip()] = value.strip()
+    lesson["sections"], lesson["problems"], lesson["qa"], lesson["quiz"] = [], [], [], []
+    for part in re.split(r"^## ", body, flags=re.M)[1:]:
+        name, text = part.split("\n", 1)
+        name = name.strip()
+        if name == "Problems":
+            lesson["problems"] = [parse_problem(p) for p in re.split(r"^### ", text, flags=re.M)[1:]]
+        elif name == "Q&A":
+            for item in re.split(r"^\? ", text, flags=re.M)[1:]:
+                q, a = item.split("\n", 1)
+                lesson["qa"].append({"q": q.strip(), "a": a.strip()})
+        elif name == "Quiz":
+            for item in re.split(r"^\? ", text, flags=re.M)[1:]:
+                lines = item.strip().splitlines()
+                lesson["quiz"].append({
+                    "q": lines[0],
+                    "right": next(l[2:] for l in lines[1:] if l.startswith("* ")),
+                    "wrong": [l[2:] for l in lines[1:] if l.startswith("- ")],
+                    "why": next(l[2:] for l in lines[1:] if l.startswith("= "))})
+        else:
+            lesson["sections"].append({"name": name, "md": text.strip()})
+    return lesson
+
+
+def parse_problem(text):
+    head, rest = text.split("\n", 1)
+    name, level, pattern = (x.strip() for x in head.split("|"))
+    code = re.search(r"```python\n(.*?)\n```", rest, re.S)
+    problem = {"name": name, "level": level, "pattern": pattern, "code": code.group(1)}
+    rest = rest.replace(code.group(0), "")
+    statement, *tags = re.split(r"^@", rest, flags=re.M)
+    problem["ask"] = statement.strip()
+    for tag in tags:
+        key, value = tag.split(" ", 1)
+        problem[key] = value.strip()
+    return problem
+
+
+def load_lessons():
+    return [parse_lesson(p) for p in sorted((ROOT / "content").glob("*.md"))]
+
+
+def load_explain():
+    """Reads explain/*.md. Every page needs an explanation, an analogy (like) and a real use (real)."""
+    pages = {}
+    for path in sorted((ROOT / "explain").glob("*.md")):
+        for block in re.split(r"^=== ", path.read_text(encoding="utf-8"), flags=re.M)[1:]:
+            name, text = block.split("\n", 1)
+            page = pages.setdefault(name.strip(), {})
+            if text.startswith("like: "):
+                for line in text.strip().splitlines():
+                    key, value = line.split(": ", 1)
+                    assert key in ("like", "real") and key not in page, (name, key)
+                    page[key] = value
+            else:
+                parts = [p.split("\n", 1) for p in re.split(r"^### ", text, flags=re.M)[1:]]
+                assert parts[0][0] == "What is it?" and "explain" not in page, name
+                page["explain"] = [[title.strip(), body.strip()] for title, body in parts]
+    return pages
+
+
+# The order of the whole site: section, group, colour, pages.
+GROUPS = [
+    ("Start here", "Method", "ink", "method complexity"),
+    ("Data structures", "Arrays and lists", "red", "arrays matrix text lists dlist bitset"),
+    ("Data structures", "Hash maps and sets", "amber", "hashing hashset lru"),
+    ("Data structures", "Stacks, queues and heaps", "violet", "stacks queue deque heaps"),
+    ("Data structures", "Search trees and sorted maps", "blue", "trees balanced treemap skiplist btrees lsm"),
+    ("Data structures", "Indexes for text, ranges and places", "pink", "tries suffix ranges fenwick sparse itree spatial"),
+    ("Data structures", "Graphs and connected groups", "green", "graphs unionfind"),
+    ("Data structures", "Estimates in little memory", "ink", "prob hll cms"),
+    ("Algorithms", "Array and list techniques", "red", "prefix twoptr windows fastslow monostack"),
+    ("Algorithms", "Searching and sorting", "violet", "bsearch sorting quicksort quickselect countsort"),
+    ("Algorithms", "Recursion and greedy", "amber", "backtracking greedy huffman"),
+    ("Algorithms", "Graph algorithms", "green", "bfs dfs topo scc paths astar bellman floyd mst maxflow"),
+    ("Algorithms", "Dynamic programming", "blue", "dp1 knapsack lis dp2 intervaldp bitdp treedp"),
+    ("Algorithms", "Text algorithms", "pink", "strings rabinkarp ahocorasick palindrome"),
+    ("Algorithms", "Bits, numbers and chance", "ink", "bits numbers reservoir"),
+    ("Large systems", "Structures at scale", "red", "ring ratelimit concurrent scale"),
+]
+QUIZ_MOVES = {("windows", 1): "twoptr", ("lists", 0): "fastslow", ("stacks", 0): "monostack", ("stacks", 1): "queue",
+              ("btrees", 1): "lsm", ("ranges", 0): "fenwick", ("ranges", 1): "prefix", ("paths", 1): "bellman",
+              ("dp2", 0): "intervaldp", ("dp2", 1): "knapsack", ("strings", 1): "rabinkarp", ("prob", 1): "hll"}
+DEEP_PARTS = ["Concept", "Under the hood", "Correctness", "Code", "Problem", "Why", "Pros and cons",
+              "Worked example", "Questions", "Critical thinking", "FAQ"]
+
+
+def qa_items(text):
+    out = []
+    for item in re.split(r"^\? ", text, flags=re.M)[1:]:
+        q, a = item.split("\n", 1)
+        out.append({"q": q.strip(), "a": a.strip()})
+    return out
+
+
+def load_deep():
+    """Reads deep/*.md: one block per page, starting with '=== id'."""
+    pages = []
+    for path in sorted((ROOT / "deep").glob("*.md")):
+        for block in re.split(r"^=== ", path.read_text(encoding="utf-8"), flags=re.M)[1:]:
+            head, *parts = re.split(r"^## ", block, flags=re.M)
+            name, *fields = head.strip().splitlines()
+            page = {"id": name.strip(), "deep": {}}
+            for line in fields:
+                key, value = line.split(":", 1)
+                page[key.strip()] = value.strip()
+            for part in parts:
+                title, text = part.split("\n", 1)
+                title = title.strip()
+                assert title in DEEP_PARTS, (page["id"], title)
+                assert title not in page["deep"], (page["id"], "twice", title)
+                page["deep"][title] = text.strip()
+            code = page["deep"].get("Code", "")
+            found = re.search(r"```python\n(.*?)\n```", code, re.S)
+            page["code"] = found.group(1) if found else ""
+            page["code_intro"] = code.replace(found.group(0), "").strip() if found else ""
+            for k in ("Questions", "Critical thinking", "FAQ"):
+                page[k] = qa_items(page["deep"].pop(k, ""))
+            assert page["Critical thinking"] and page["FAQ"], page["id"]
+            pages.append(page)
+    return pages
+
+
+def load_pages():
+    """One page per structure or algorithm: the lesson (if any) joined with its deep part."""
+    lessons = {l["id"]: l for l in load_lessons()}
+    problems = {p["name"]: p for l in lessons.values() for p in l["problems"]}
+    deep = load_deep()
+    split = lambda v: [x.strip() for x in v.split(";") if x.strip()]
+    taken = {}
+    for d in deep:                                   # questions that move to another page
+        for part in split(d.get("take", "")):
+            origin, numbers = part.split(":")
+            for n in numbers.split(","):
+                assert (origin, int(n)) not in taken, ("question taken twice", origin, n)
+                taken[origin, int(n)] = d["id"]
+    named = {n: d["id"] for d in deep for n in split(d.get("problems", ""))}
+    assert set(named) <= set(problems), set(named) - set(problems)
+    pages = []
+    for d in deep:
+        base = lessons.get(d["id"], {})
+        page = {**{k: base.get(k, "") for k in ("title", "summary", "viz")}, "short": "",
+                "sections": base.get("sections", []), "quiz": base.get("quiz", []),
+                **{k: d[k] for k in ("title", "short", "summary", "viz") if d.get(k)},
+                "id": d["id"], "kind": d["kind"], "deep": d["deep"], "code": d["code"], "code_intro": d["code_intro"],
+                "critical": d["Critical thinking"], "faq": d["FAQ"],
+                "skip": split(d.get("skip", "")), "hide": [x.strip() for x in d.get("hide", "").split(",")],
+                "borrow": dict(x.split("=") for x in split(d.get("borrow", ""))), "easy": {k: split(d[k]) if k in ("use", "avoid", "remember") else d[k]
+                                                           for k in ("use", "avoid", "remember") if k in d}}
+        dropped = {int(x) for x in d.get("drop", "").split(",") if x.strip()}
+        own = [{**q, "id": f"{d['id']}:{i}"} for i, q in enumerate(base.get("qa", []))]
+        for i in dropped:
+            assert (d["id"], i) in taken, ("dropped but not used anywhere", d["id"], i)
+        page["qa"] = [q for i, q in enumerate(own) if (d["id"], i) not in taken]
+        for part in split(d.get("take", "")):
+            origin, numbers = part.split(":")
+            page["qa"] += [{**lessons[origin]["qa"][int(n)], "id": f"{origin}:{n}"} for n in numbers.split(",")]
+        page["qa"] += [{**q, "id": f"{d['id']}:q{i}"} for i, q in enumerate(d["Questions"])]
+        page["problems"] = ([problems[n] for n in split(d["problems"])] if "problems" in d
+                            else [p for p in base.get("problems", []) if p["name"] not in named])
+        pages.append(page)
+    texts = load_explain()
+    assert set(texts) == {p["id"] for p in pages}, set(texts) ^ {p["id"] for p in pages}
+    for p in pages:
+        assert set(texts[p["id"]]) == {"explain", "like", "real"}, (p["id"], "explanation is not complete")
+        p.update(texts[p["id"]])
+    index = {p["id"]: p for p in pages}
+    order = [(i, group, section) for section, group, _, ids in GROUPS for i in ids.split()]
+    assert sorted(i for i, *_ in order) == sorted(index), "every page needs exactly one group"
+    for i, group, section in order:
+        index[i]["group"] = group
+        kind = {"Data structures": "Data structure", "Algorithms": "Algorithm"}.get(section)
+        assert kind in (None, index[i]["kind"]), (i, "is in the wrong section")
+    pages = [index[i] for i, *_ in order]
+    for (origin, n), target in QUIZ_MOVES.items():   # quiz questions about a topic that has its own page
+        index[target]["quiz"] = index[target]["quiz"] + [lessons[origin]["quiz"][n]]
+        index[origin]["quiz"] = [q for q in index[origin]["quiz"] if q is not lessons[origin]["quiz"][n]]
+    assert set(lessons) <= {p["id"] for p in pages}
+    used = [q["id"] for p in pages for q in p["qa"] if ":q" not in q["id"]]
+    assert sorted(used) == sorted(f"{l}:{i}" for l, v in lessons.items() for i in range(len(v["qa"]))), "a question was lost"
+    placed = [x["name"] for p in pages for x in p["problems"]]
+    assert sorted(placed) == sorted(problems), (set(problems) - set(placed), [x for x in placed if placed.count(x) > 1])
+    return pages

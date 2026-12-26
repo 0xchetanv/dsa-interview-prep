@@ -1,0 +1,715 @@
+{
+ "short": {
+  "method": "Interview method",
+  "complexity": "Big-O",
+  "arrays": "Array",
+  "hashing": "Hash map",
+  "windows": "Sliding window",
+  "lists": "Linked list",
+  "stacks": "Stacks, queues",
+  "bsearch": "Binary search",
+  "sorting": "Sorting",
+  "backtracking": "Backtracking",
+  "trees": "Binary search tree",
+  "heaps": "Heap, priority queue",
+  "tries": "Trie",
+  "btrees": "B-trees, LSM",
+  "ranges": "Range trees",
+  "graphs": "Graphs",
+  "topo": "Topological sort",
+  "paths": "Shortest paths",
+  "unionfind": "Union-find",
+  "greedy": "Greedy",
+  "dp1": "DP method",
+  "dp2": "DP patterns",
+  "bits": "Bits",
+  "strings": "String matching",
+  "prob": "Bloom filters, sketches",
+  "scale": "At scale"
+ },
+ "clues": [
+  [
+   "Find a pair, or \"have I seen this before?\"",
+   "Hash map or hash set",
+   "hashing",
+   "Look up the partner you need in O(1)"
+  ],
+  [
+   "The input is sorted, and you need a pair or a triple",
+   "Two pointers",
+   "twoptr",
+   "Each step safely removes one item"
+  ],
+  [
+   "Longest or shortest continuous part that follows a rule",
+   "Sliding window",
+   "windows",
+   "Works if the rule is monotonic"
+  ],
+  [
+   "Count parts with an exact sum, negatives allowed",
+   "Prefix sum + hash map",
+   "prefix",
+   "A part is one prefix minus another"
+  ],
+  [
+   "Many range sums, data never changes",
+   "Prefix sums",
+   "prefix",
+   "One subtraction for each question"
+  ],
+  [
+   "Many range questions, and the data changes",
+   "Fenwick or segment tree",
+   "ranges",
+   "O(log n) for both sides"
+  ],
+  [
+   "Sorted input, or \"smallest value that is enough\"",
+   "Binary search",
+   "bsearch",
+   "The answers go no, no, yes, yes"
+  ],
+  [
+   "Next larger or smaller item",
+   "Monotonic stack",
+   "monostack",
+   "Keep the items still waiting for an answer"
+  ],
+  [
+   "Maximum of every window",
+   "Monotonic deque",
+   "monostack",
+   "Drop items that can never win"
+  ],
+  [
+   "Nested or matching pairs, undo",
+   "Stack",
+   "stacks",
+   "Last opened, first closed"
+  ],
+  [
+   "Top k, k-th largest, or merge k lists",
+   "Heap of size k",
+   "heaps",
+   "Compare only with the weakest winner"
+  ],
+  [
+   "Median or balance point of a stream",
+   "Two heaps",
+   "heaps",
+   "Smaller half and larger half"
+  ],
+  [
+   "O(1) remove and reorder, such as LRU",
+   "Hash map + doubly linked list",
+   "lru",
+   "One finds, the other keeps order"
+  ],
+  [
+   "Cycle in a list, or the middle of a list",
+   "Slow and fast pointers",
+   "fastslow",
+   "O(1) space"
+  ],
+  [
+   "Words that share beginnings, autocomplete",
+   "Trie",
+   "tries",
+   "Cost depends on the prefix only"
+  ],
+  [
+   "Fewest steps, every step costs the same",
+   "BFS",
+   "bfs",
+   "First arrival is the shortest"
+  ],
+  [
+   "Connected areas in a grid or graph",
+   "BFS, DFS or union-find",
+   "dfs",
+   "Mark each cell once"
+  ],
+  [
+   "\"This must come before that\"",
+   "Topological sort",
+   "topo",
+   "Start with what waits for nothing"
+  ],
+  [
+   "Cheapest route, costs are different",
+   "Dijkstra",
+   "paths",
+   "No negative edges allowed"
+  ],
+  [
+   "Cheapest route with negative costs or limited steps",
+   "Bellman-Ford",
+   "bellman",
+   "Each round allows one more edge"
+  ],
+  [
+   "Groups that join over time",
+   "Union-find",
+   "unionfind",
+   "Almost O(1), but cannot split"
+  ],
+  [
+   "Connect everything at the lowest total cost",
+   "Kruskal or Prim",
+   "mst",
+   "Skip edges that make a loop"
+  ],
+  [
+   "Overlapping times or ranges",
+   "Sort intervals or events",
+   "greedy",
+   "Merge by start, choose by end"
+  ],
+  [
+   "Count ways, minimum or maximum over choices",
+   "Dynamic programming",
+   "dp1",
+   "Same smaller question appears again"
+  ],
+  [
+   "Compare or align two sequences",
+   "Two-sequence DP",
+   "dp2",
+   "State: first i of A, first j of B"
+  ],
+  [
+   "Choose items within a limit",
+   "Knapsack DP",
+   "knapsack",
+   "State: items used and limit left"
+  ],
+  [
+   "List every solution, n is small",
+   "Backtracking",
+   "backtracking",
+   "Choose, explore, undo"
+  ],
+  [
+   "n is 20 or less and order matters",
+   "Bitmask DP",
+   "bitdp",
+   "2ⁿ sets in place of n! orders"
+  ],
+  [
+   "Everything appears twice except one",
+   "XOR",
+   "bits",
+   "Equal values cancel out"
+  ],
+  [
+   "Find a pattern in a long text",
+   "KMP or rolling hash",
+   "strings",
+   "Never go back in the text"
+  ],
+  [
+   "Data does not fit on one machine",
+   "Partition by hash, then merge",
+   "scale",
+   "Equal keys go to the same place"
+  ],
+  [
+   "Is this key surely absent? Small memory, a few wrong \"yes\" answers are fine",
+   "Bloom filter",
+   "prob",
+   "A missing bit is proof"
+  ],
+  [
+   "Count different items in a huge stream",
+   "HyperLogLog",
+   "hll",
+   "About 12 KB for an error near 0.8%"
+  ],
+  [
+   "Most frequent items in a stream, small memory",
+   "Count-Min sketch",
+   "cms",
+   "Too high at times, never too low"
+  ],
+  [
+   "A fair random sample, length unknown",
+   "Reservoir sampling",
+   "reservoir",
+   "Item i replaces with chance k / i"
+  ],
+  [
+   "k-th smallest item, one time only",
+   "Quickselect",
+   "quickselect",
+   "Partition, then keep one side"
+  ],
+  [
+   "Sort many small whole numbers",
+   "Counting or radix sort",
+   "countsort",
+   "No comparisons at all"
+  ],
+  [
+   "Fast minimum of a range, data never changes",
+   "Sparse table",
+   "sparse",
+   "Two overlapping blocks"
+  ],
+  [
+   "Cheapest route to one far target, distance can be estimated",
+   "A*",
+   "astar",
+   "Search towards the goal"
+  ],
+  [
+   "Cheapest route between all pairs, few nodes",
+   "Floyd-Warshall",
+   "floyd",
+   "Allow one more stop each round"
+  ],
+  [
+   "Nodes that can all reach each other",
+   "Strongly connected components",
+   "scc",
+   "One DFS with low values"
+  ],
+  [
+   "Match people to jobs, or find a bottleneck",
+   "Maximum flow",
+   "maxflow",
+   "Flow equals the smallest cut"
+  ],
+  [
+   "Longest rising sequence",
+   "LIS with binary search",
+   "lis",
+   "Keep the smallest end for each length"
+  ],
+  [
+   "The order of merging or cutting changes the cost",
+   "Interval DP",
+   "intervaldp",
+   "Ask what happens last"
+  ],
+  [
+   "Best choice in a tree, neighbours exclude each other",
+   "Tree DP",
+   "treedp",
+   "Children first, two values per node"
+  ],
+  [
+   "Many words in one text",
+   "Aho-Corasick",
+   "ahocorasick",
+   "One trie with links"
+  ],
+  [
+   "Many searches in one fixed text, longest repeat",
+   "Suffix array",
+   "suffix",
+   "Sorted endings"
+  ],
+  [
+   "Longest palindrome",
+   "Centres, or Manacher",
+   "palindrome",
+   "Expand, or use the mirror"
+  ],
+  [
+   "Codes for letters with different counts",
+   "Huffman coding",
+   "huffman",
+   "Join the two rarest"
+  ],
+  [
+   "Primes, remainders, huge powers",
+   "Sieve, gcd, fast power",
+   "numbers",
+   "Halve the problem each step"
+  ],
+  [
+   "Servers join and leave, keys must stay",
+   "Consistent hashing",
+   "ring",
+   "Only about 1 / n of the keys move"
+  ],
+  [
+   "Limit the requests of each user",
+   "Token bucket",
+   "ratelimit",
+   "Allows bursts, limits the average"
+  ],
+  [
+   "Many threads change one structure",
+   "Locks, shards or CAS",
+   "concurrent",
+   "Make the shared part smaller"
+  ],
+  [
+   "Very many writes, sorted reads",
+   "LSM tree",
+   "lsm",
+   "Write in memory, merge later"
+  ],
+  [
+   "Remove duplicates, or compare two groups",
+   "Hash set",
+   "hashset",
+   "Each check is one step"
+  ],
+  [
+   "A grid, board or image",
+   "Matrix, often seen as a graph",
+   "matrix",
+   "Cells are nodes, neighbours are edges"
+  ],
+  [
+   "The next or the previous key, while the data changes",
+   "Sorted map (TreeMap)",
+   "treemap",
+   "Floor and ceiling in O(log n)"
+  ],
+  [
+   "Which bookings overlap this time?",
+   "Interval tree",
+   "itree",
+   "The largest end per subtree lets you skip"
+  ],
+  [
+   "Things near a place on a map",
+   "Grid, geohash or quadtree",
+   "spatial",
+   "Look only at your cell and its neighbours"
+  ],
+  [
+   "Sets of ids that you combine again and again",
+   "Bitset",
+   "bitset",
+   "64 items per operation"
+  ]
+ ],
+ "plans": {
+  "8 weeks": [
+   [
+    "Foundations",
+    [
+     "method",
+     "complexity",
+     "arrays",
+     "matrix",
+     "text",
+     "prefix",
+     "hashing",
+     "hashset"
+    ]
+   ],
+   [
+    "Linear tools",
+    [
+     "twoptr",
+     "windows",
+     "lists",
+     "dlist",
+     "fastslow",
+     "lru",
+     "stacks",
+     "queue",
+     "deque",
+     "monostack"
+    ]
+   ],
+   [
+    "Search and sort",
+    [
+     "bsearch",
+     "sorting",
+     "quicksort",
+     "quickselect",
+     "countsort",
+     "backtracking"
+    ]
+   ],
+   [
+    "Trees",
+    [
+     "trees",
+     "balanced",
+     "treemap",
+     "skiplist",
+     "heaps",
+     "tries",
+     "btrees",
+     "lsm",
+     "ranges",
+     "fenwick",
+     "sparse",
+     "itree",
+     "spatial"
+    ]
+   ],
+   [
+    "Graphs",
+    [
+     "graphs",
+     "bfs",
+     "dfs",
+     "topo",
+     "paths",
+     "unionfind",
+     "mst"
+    ]
+   ],
+   [
+    "Optimisation",
+    [
+     "greedy",
+     "huffman",
+     "dp1",
+     "knapsack",
+     "lis",
+     "dp2",
+     "intervaldp",
+     "bitdp",
+     "treedp"
+    ]
+   ],
+   [
+    "Deep topics",
+    [
+     "scc",
+     "astar",
+     "bellman",
+     "floyd",
+     "maxflow",
+     "bits",
+     "bitset",
+     "numbers",
+     "strings",
+     "rabinkarp",
+     "ahocorasick",
+     "suffix",
+     "palindrome"
+    ]
+   ],
+   [
+    "Principal rounds",
+    [
+     "prob",
+     "hll",
+     "cms",
+     "reservoir",
+     "ring",
+     "ratelimit",
+     "concurrent",
+     "scale"
+    ]
+   ]
+  ],
+  "4 weeks": [
+   [
+    "Foundations and linear tools",
+    [
+     "method",
+     "complexity",
+     "arrays",
+     "matrix",
+     "text",
+     "prefix",
+     "hashing",
+     "hashset",
+     "twoptr",
+     "windows",
+     "lists",
+     "dlist",
+     "fastslow",
+     "lru",
+     "stacks",
+     "queue",
+     "deque",
+     "monostack"
+    ]
+   ],
+   [
+    "Search, order and trees",
+    [
+     "bsearch",
+     "sorting",
+     "quicksort",
+     "quickselect",
+     "backtracking",
+     "trees",
+     "balanced",
+     "treemap",
+     "heaps",
+     "tries",
+     "btrees"
+    ]
+   ],
+   [
+    "Graphs and optimisation",
+    [
+     "graphs",
+     "bfs",
+     "dfs",
+     "topo",
+     "paths",
+     "bellman",
+     "unionfind",
+     "mst",
+     "greedy",
+     "dp1",
+     "knapsack",
+     "lis",
+     "dp2"
+    ]
+   ],
+   [
+    "Depth and principal rounds",
+    [
+     "lsm",
+     "ranges",
+     "fenwick",
+     "spatial",
+     "bits",
+     "bitset",
+     "strings",
+     "rabinkarp",
+     "prob",
+     "hll",
+     "ring",
+     "ratelimit",
+     "concurrent",
+     "scale"
+    ]
+   ]
+  ],
+  "1 week": [
+   [
+    "Day 1: method and hashing",
+    [
+     "method",
+     "complexity",
+     "arrays",
+     "prefix",
+     "hashing",
+     "hashset"
+    ]
+   ],
+   [
+    "Day 2: linear tools",
+    [
+     "twoptr",
+     "windows",
+     "stacks",
+     "deque",
+     "monostack",
+     "bsearch"
+    ]
+   ],
+   [
+    "Day 3: trees and heaps",
+    [
+     "trees",
+     "heaps",
+     "sorting"
+    ]
+   ],
+   [
+    "Day 4: graphs",
+    [
+     "graphs",
+     "bfs",
+     "dfs",
+     "topo",
+     "paths"
+    ]
+   ],
+   [
+    "Day 5: dynamic programming",
+    [
+     "dp1",
+     "knapsack",
+     "dp2"
+    ]
+   ],
+   [
+    "Day 6: principal topics",
+    [
+     "btrees",
+     "prob",
+     "ring",
+     "scale"
+    ]
+   ],
+   [
+    "Day 7: gaps and mock interviews",
+    [
+     "lists",
+     "lru",
+     "greedy",
+     "unionfind"
+    ]
+   ]
+  ]
+ },
+ "rubric": [
+  [
+   "Understood the problem",
+   "Asked about limits, edge cases and output before coding"
+  ],
+  [
+   "Compared approaches",
+   "Gave the brute force, a better option, and a reason to choose"
+  ],
+  [
+   "Wrote clean code",
+   "Clear names, small parts, no large rewrites"
+  ],
+  [
+   "Proved it works",
+   "Gave the invariant, traced an example, tested edge cases"
+  ],
+  [
+   "Knew the cost",
+   "Correct time and space, including the recursion stack"
+  ],
+  [
+   "Thought like a principal",
+   "Scale, failure, skew, operations, and when simple is enough"
+  ]
+ ],
+ "aka": {
+  "arrays": "list, ArrayList, vector",
+  "matrix": "grid, table",
+  "text": "String, StringBuilder",
+  "lists": "singly linked",
+  "dlist": "LinkedList, sentinel nodes",
+  "bitset": "BitSet, bitmap, Roaring",
+  "hashing": "HashMap, dict, hash table",
+  "hashset": "HashSet, set, unordered_set",
+  "lru": "LinkedHashMap, OrderedDict",
+  "stacks": "LIFO, call stack",
+  "queue": "FIFO, circular buffer",
+  "deque": "ArrayDeque, double-ended queue",
+  "heaps": "PriorityQueue, heapq",
+  "trees": "BST, tree walks",
+  "balanced": "self-balancing trees",
+  "treemap": "TreeMap, TreeSet, std::map",
+  "skiplist": "ConcurrentSkipListMap",
+  "btrees": "database index, B+ tree",
+  "lsm": "RocksDB, Cassandra storage",
+  "tries": "prefix tree, autocomplete",
+  "suffix": "full-text index",
+  "ranges": "range sum and minimum",
+  "fenwick": "binary indexed tree, BIT",
+  "sparse": "range minimum, fixed data",
+  "itree": "calendar overlaps",
+  "spatial": "R-tree, H3, k-d tree, near me",
+  "graphs": "adjacency list and matrix",
+  "unionfind": "disjoint set, DSU",
+  "prob": "maybe in the set?",
+  "hll": "count different items",
+  "cms": "most frequent items"
+ }
+}

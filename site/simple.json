@@ -1,0 +1,1072 @@
+{
+ "method": {
+  "use": [
+   "Any coding interview, on any topic",
+   "Real design work: the same steps apply"
+  ],
+  "avoid": [
+   "Do not recite the steps like a script. Think aloud and adapt"
+  ],
+  "words": [
+   [
+    "Brute force",
+    "The simplest solution: try everything"
+   ],
+   [
+    "Edge case",
+    "A strange input, such as an empty list"
+   ],
+   [
+    "Invariant",
+    "A fact that stays true on every step of a loop"
+   ]
+  ],
+  "remember": [
+   "Ask before you code",
+   "Say the simple solution first, with its cost",
+   "Test your code by hand before you say it is done"
+  ]
+ },
+ "complexity": {
+  "race": {
+   "a": [
+    "Grow the array by 1 each time",
+    "half2"
+   ],
+   "b": [
+    "Double the array when full",
+    "n2x"
+   ],
+   "unit": "copies"
+  },
+  "use": [
+   "Comparing two designs before you build them",
+   "Checking if a solution can handle the largest input"
+  ],
+  "avoid": [
+   "Choosing between two fast options on small data. Measure those"
+  ],
+  "words": [
+   [
+    "n",
+    "The size of the input"
+   ],
+   [
+    "O(n)",
+    "Work grows in step with the input"
+   ],
+   [
+    "O(log n)",
+    "Work grows by one step each time the input doubles"
+   ],
+   [
+    "Amortized",
+    "The average cost per step over a long run"
+   ]
+  ],
+  "remember": [
+   "Keep only the fastest growing part",
+   "A loop inside a loop is often O(n^2), but count the real steps",
+   "Cutting in half each time gives O(log n)"
+  ]
+ },
+ "arrays": {
+  "race": {
+   "a": [
+    "Add up each range again",
+    "n2"
+   ],
+   "b": [
+    "Prepare running totals once",
+    "n2x"
+   ],
+   "note": "n questions about n numbers."
+  },
+  "use": [
+   "You read by position",
+   "You go through items in order",
+   "You mostly add at the end"
+  ],
+  "avoid": [
+   "You often insert or delete in the middle"
+  ],
+  "words": [
+   [
+    "Index",
+    "The position number. It starts at 0"
+   ],
+   [
+    "Subarray",
+    "A continuous part of an array"
+   ],
+   [
+    "Capacity",
+    "How many items fit before the block must grow"
+   ],
+   [
+    "Amortized",
+    "The average cost per step over many steps"
+   ]
+  ],
+  "remember": [
+   "Reading by position is O(1): the address is calculated",
+   "Inserting in the middle is O(n): everything behind it moves",
+   "Adding at the end is O(1) on average, because the block doubles when it is full"
+  ]
+ },
+ "hashing": {
+  "race": {
+   "a": [
+    "Compare every pair",
+    "half2"
+   ],
+   "b": [
+    "Remember what you saw in a map",
+    "n"
+   ]
+  },
+  "use": [
+   "Have I seen this before?",
+   "Counting how often things appear",
+   "Finding the partner of a value"
+  ],
+  "avoid": [
+   "You need sorted order, ranges or the smallest item"
+  ],
+  "words": [
+   [
+    "Key",
+    "What you search by"
+   ],
+   [
+    "Bucket",
+    "One slot in the table"
+   ],
+   [
+    "Collision",
+    "Two keys land in the same bucket"
+   ],
+   [
+    "Load factor",
+    "Items divided by buckets: how full it is"
+   ]
+  ],
+  "remember": [
+   "Find, add and delete are O(1) on average",
+   "A hash table has no order",
+   "Look in the map first, then add the item"
+  ]
+ },
+ "windows": {
+  "race": {
+   "a": [
+    "Check every part",
+    "half2"
+   ],
+   "b": [
+    "Slide one window",
+    "n2x"
+   ]
+  },
+  "use": [
+   "Sorted input and you need a pair",
+   "Longest or shortest continuous part"
+  ],
+  "avoid": [
+   "Sums with negative numbers",
+   "Parts that do not need to be continuous"
+  ],
+  "words": [
+   [
+    "Window",
+    "The continuous part between left and right"
+   ],
+   [
+    "Monotonic",
+    "It changes in one direction only"
+   ],
+   [
+    "Substring",
+    "A continuous part of a text"
+   ]
+  ],
+  "remember": [
+   "Grow on the right, shrink on the left",
+   "Both sides only move forward, so it is O(n)",
+   "Check that the rule is monotonic first"
+  ]
+ },
+ "lists": {
+  "race": {
+   "a": [
+    "Array: shift the items to move one to the front",
+    "n"
+   ],
+   "b": [
+    "Linked list: change a few pointers",
+    "c6"
+   ],
+   "note": "You already hold the item you want to move."
+  },
+  "use": [
+   "You hold a node and must move or remove it fast",
+   "Caches such as LRU"
+  ],
+  "avoid": [
+   "You need the item at position k",
+   "You want the fastest reading speed"
+  ],
+  "words": [
+   [
+    "Node",
+    "One item plus its pointer"
+   ],
+   [
+    "Head",
+    "The first node"
+   ],
+   [
+    "Pointer",
+    "The address of another node"
+   ]
+  ],
+  "remember": [
+   "Save the next node before you change a pointer",
+   "A fake first node removes special cases",
+   "Slow and fast pointers find the middle and loops"
+  ]
+ },
+ "stacks": {
+  "race": {
+   "a": [
+    "Look right from every day",
+    "half2"
+   ],
+   "b": [
+    "One pass with a stack",
+    "n2x"
+   ]
+  },
+  "use": [
+   "Matching brackets, undo, nested work",
+   "Next larger or smaller item",
+   "Fair waiting lines"
+  ],
+  "avoid": [
+   "You need items from the middle"
+  ],
+  "words": [
+   [
+    "LIFO",
+    "Last in, first out: a stack"
+   ],
+   [
+    "FIFO",
+    "First in, first out: a queue"
+   ],
+   [
+    "Push and pop",
+    "Add and remove"
+   ]
+  ],
+  "remember": [
+   "Stack: the newest leaves first",
+   "Queue: the oldest leaves first",
+   "Monotonic stack: keep only items still waiting for an answer"
+  ]
+ },
+ "bsearch": {
+  "race": {
+   "a": [
+    "Look at each item",
+    "n"
+   ],
+   "b": [
+    "Cut in half each time",
+    "log"
+   ]
+  },
+  "use": [
+   "The data is sorted",
+   "Smallest value that is good enough"
+  ],
+  "avoid": [
+   "The data is not sorted and you search only once",
+   "The yes/no answer changes more than once"
+  ],
+  "words": [
+   [
+    "lo and hi",
+    "The two ends of the part still in play"
+   ],
+   [
+    "mid",
+    "The middle position"
+   ],
+   [
+    "Lower bound",
+    "The first item that is at least x"
+   ]
+  ],
+  "remember": [
+   "Each question removes half",
+   "Learn one template and always use it",
+   "It works on any no, no, yes, yes question"
+  ]
+ },
+ "sorting": {
+  "race": {
+   "a": [
+    "Find duplicates: compare every pair",
+    "half2"
+   ],
+   "b": [
+    "Sort, then compare neighbours",
+    "nlogn"
+   ]
+  },
+  "use": [
+   "Finding duplicates, closest values or overlaps",
+   "Many searches on the same data"
+  ],
+  "avoid": [
+   "You need only the top few items: use a heap",
+   "You must keep the original order"
+  ],
+  "words": [
+   [
+    "Pivot",
+    "The item that quicksort compares with"
+   ],
+   [
+    "Stable",
+    "Equal items keep their old order"
+   ],
+   [
+    "In place",
+    "Uses almost no extra memory"
+   ]
+  ],
+  "remember": [
+   "Comparison sorts need about n log n steps",
+   "Merge sort is stable, quicksort uses less memory",
+   "For the top k items, do not sort everything"
+  ]
+ },
+ "backtracking": {
+  "race": {
+   "a": [
+    "8 queens: fill the board, then check",
+    16777216
+   ],
+   "b": [
+    "Check after each queen",
+    2056
+   ],
+   "unit": "tries"
+  },
+  "use": [
+   "List every solution",
+   "Puzzles with rules, such as sudoku"
+  ],
+  "avoid": [
+   "You need only a count or a best value: try dynamic programming"
+  ],
+  "words": [
+   [
+    "Base case",
+    "The point where recursion stops"
+   ],
+   [
+    "Prune",
+    "Cut off a path that cannot work"
+   ],
+   [
+    "Recursion",
+    "A function that calls itself on a smaller problem"
+   ]
+  ],
+  "remember": [
+   "Choose, explore, undo",
+   "Stop early when a rule is broken",
+   "Save a copy of the path, not the path itself"
+  ]
+ },
+ "trees": {
+  "race": {
+   "a": [
+    "Sorted array: insert and shift",
+    "n"
+   ],
+   "b": [
+    "Balanced tree: walk down",
+    "log"
+   ]
+  },
+  "use": [
+   "Data stays sorted while it changes",
+   "Ranges and nearest values",
+   "Things inside other things, such as folders"
+  ],
+  "avoid": [
+   "You only need exact lookup: use a hash map"
+  ],
+  "words": [
+   [
+    "Root",
+    "The top node"
+   ],
+   [
+    "Leaf",
+    "A node with no children"
+   ],
+   [
+    "Height",
+    "The longest way down"
+   ],
+   [
+    "Inorder",
+    "Left, then node, then right"
+   ]
+  ],
+  "remember": [
+   "Smaller left, larger right, for the whole side",
+   "Inorder walk gives sorted values",
+   "Ask: what do my children tell me?"
+  ]
+ },
+ "heaps": {
+  "race": {
+   "a": [
+    "Keep a full sorted list",
+    "n"
+   ],
+   "b": [
+    "Heap: move up or down",
+    "log"
+   ],
+   "note": "The work for one new item."
+  },
+  "use": [
+   "Next most urgent item",
+   "Top k items",
+   "Merge many sorted lists"
+  ],
+  "avoid": [
+   "You must search for any item",
+   "You need everything in order"
+  ],
+  "words": [
+   [
+    "Min-heap",
+    "The smallest item is on top"
+   ],
+   [
+    "Sift up",
+    "Swap with the parent until the order is right"
+   ],
+   [
+    "Priority queue",
+    "A queue that serves the most important first"
+   ]
+  ],
+  "remember": [
+   "Look at the top: O(1). Add or remove: O(log n)",
+   "For the k largest, use a min-heap of size k",
+   "Children of i are at 2i + 1 and 2i + 2"
+  ]
+ },
+ "tries": {
+  "race": {
+   "a": [
+    "Check every word",
+    "n"
+   ],
+   "b": [
+    "Walk the 4 typed letters",
+    "c4"
+   ],
+   "note": "n is the number of words."
+  },
+  "use": [
+   "Autocomplete and prefix search",
+   "Longest matching start, as in routers"
+  ],
+  "avoid": [
+   "You check only whole words: use a hash set"
+  ],
+  "words": [
+   [
+    "Prefix",
+    "The start of a word"
+   ],
+   [
+    "End flag",
+    "A mark that says a word ends here"
+   ]
+  ],
+  "remember": [
+   "The cost depends on the word length, not on the number of words",
+   "Mark where words end",
+   "It uses more memory than a hash set"
+  ]
+ },
+ "btrees": {
+  "race": {
+   "a": [
+    "Binary tree: 2 choices per level",
+    "log"
+   ],
+   "b": [
+    "B-tree: 500 choices per level",
+    "log500"
+   ],
+   "unit": "disk reads"
+  },
+  "use": [
+   "Databases and files on disk",
+   "Large sorted data with range reads"
+  ],
+  "avoid": [
+   "Small data in memory: use the library's sorted map"
+  ],
+  "words": [
+   [
+    "Page",
+    "The block a disk reads at once, often 4 to 16 KB"
+   ],
+   [
+    "Rotation",
+    "A small change that keeps a tree short"
+   ],
+   [
+    "Compaction",
+    "Merging files in the background"
+   ]
+  ],
+  "remember": [
+   "Balanced means the height stays O(log n)",
+   "B-tree: strong at reads and ranges",
+   "LSM tree: strong at writes, pays later with merging"
+  ]
+ },
+ "ranges": {
+  "race": {
+   "a": [
+    "Add the range each time",
+    "n"
+   ],
+   "b": [
+    "Combine a few blocks",
+    "log2x"
+   ]
+  },
+  "use": [
+   "Many range questions while the data changes"
+  ],
+  "avoid": [
+   "The data never changes: use running totals"
+  ],
+  "words": [
+   [
+    "Point update",
+    "Change one item"
+   ],
+   [
+    "Range query",
+    "A question about items L to R"
+   ],
+   [
+    "Lazy mark",
+    "A note that says: update the children later"
+   ]
+  ],
+  "remember": [
+   "Update and query are both O(log n)",
+   "Fenwick: small and good for sums",
+   "Segment tree: works for min, max and more"
+  ]
+ },
+ "graphs": {
+  "race": {
+   "a": [
+    "BFS from one side only",
+    1000000000000
+   ],
+   "b": [
+    "BFS from both sides, meet in the middle",
+    2000000
+   ],
+   "unit": "nodes",
+   "note": "100 neighbours each, 6 steps apart."
+  },
+  "use": [
+   "Fewest steps: BFS",
+   "Connected areas in a grid",
+   "Loops and full exploring: DFS"
+  ],
+  "avoid": [
+   "Steps with different costs: use Dijkstra"
+  ],
+  "words": [
+   [
+    "Node and edge",
+    "A thing, and a link between two things"
+   ],
+   [
+    "BFS",
+    "Breadth-first: near things first"
+   ],
+   [
+    "DFS",
+    "Depth-first: follow one path to its end"
+   ],
+   [
+    "Visited",
+    "Already seen, do not go again"
+   ]
+  ],
+  "remember": [
+   "BFS uses a queue, DFS uses a stack",
+   "Mark a node when you add it to the queue",
+   "A grid is a graph too"
+  ]
+ },
+ "topo": {
+  "race": {
+   "a": [
+    "Search the whole list for the next free task",
+    "n2"
+   ],
+   "b": [
+    "Keep a count for each task",
+    "n3x"
+   ],
+   "note": "n tasks with about 2 rules each."
+  },
+  "use": [
+   "Build order, course order, data pipelines",
+   "Checking rules for loops"
+  ],
+  "avoid": [
+   "Links have no direction"
+  ],
+  "words": [
+   [
+    "DAG",
+    "A directed graph with no loops"
+   ],
+   [
+    "In-degree",
+    "How many things a task still waits for"
+   ],
+   [
+    "Critical path",
+    "The longest chain of tasks"
+   ]
+  ],
+  "remember": [
+   "Start with tasks that wait for nothing",
+   "If some tasks never become free, there is a loop",
+   "The longest chain sets the shortest total time"
+  ]
+ },
+ "paths": {
+  "race": {
+   "a": [
+    "Try every route",
+    "exp"
+   ],
+   "b": [
+    "Dijkstra",
+    "nlogn"
+   ],
+   "ns": [
+    5,
+    10,
+    20,
+    30,
+    40
+   ],
+   "note": "Two choices at each of n crossings."
+  },
+  "use": [
+   "Each step has a different cost",
+   "Routes, networks, cheapest plans"
+  ],
+  "avoid": [
+   "All steps cost the same: BFS is simpler",
+   "Negative costs: use Bellman-Ford"
+  ],
+  "words": [
+   [
+    "Weight",
+    "The cost of an edge"
+   ],
+   [
+    "Relax",
+    "Check if a new route is cheaper"
+   ],
+   [
+    "Negative edge",
+    "A step that lowers the total cost"
+   ]
+  ],
+  "remember": [
+   "Take the cheapest unfinished node next",
+   "Its cost is final when you take it",
+   "Dijkstra does not work with negative costs"
+  ]
+ },
+ "unionfind": {
+  "race": {
+   "a": [
+    "Search again after each new link",
+    "n2"
+   ],
+   "b": [
+    "Union-find",
+    "n4x"
+   ],
+   "note": "n links arrive one at a time."
+  },
+  "use": [
+   "Links arrive over time",
+   "Are these two connected?",
+   "Connecting everything at the lowest cost"
+  ],
+  "avoid": [
+   "You must remove links",
+   "You need the path itself"
+  ],
+  "words": [
+   [
+    "Find",
+    "Follow parents up to the leader"
+   ],
+   [
+    "Union",
+    "Join two groups"
+   ],
+   [
+    "Spanning tree",
+    "Links that connect everything, with no loop"
+   ]
+  ],
+  "remember": [
+   "Compare leaders, not parents",
+   "Join the small group to the large one",
+   "It can join groups but not split them"
+  ]
+ },
+ "greedy": {
+  "race": {
+   "a": [
+    "Try every set of meetings",
+    "exp"
+   ],
+   "b": [
+    "Sort by end, then one pass",
+    "nlogn"
+   ],
+   "ns": [
+    5,
+    10,
+    20,
+    30,
+    40
+   ]
+  },
+  "use": [
+   "Choosing or merging time ranges",
+   "You can prove that the local choice is safe"
+  ],
+  "avoid": [
+   "A small test breaks your rule: use dynamic programming"
+  ],
+  "words": [
+   [
+    "Greedy",
+    "Take the best-looking choice now"
+   ],
+   [
+    "Exchange argument",
+    "A proof that swaps in the greedy choice"
+   ],
+   [
+    "Counterexample",
+    "One input that breaks a rule"
+   ]
+  ],
+  "remember": [
+   "Greedy is fast but often wrong",
+   "Prove it, or try to break it with small examples",
+   "Most meetings: sort by end time"
+  ]
+ },
+ "dp1": {
+  "race": {
+   "a": [
+    "Plain recursion",
+    "fib"
+   ],
+   "b": [
+    "Save each answer",
+    "n"
+   ],
+   "ns": [
+    5,
+    10,
+    20,
+    30,
+    40
+   ],
+   "unit": "calls",
+   "note": "Ways to climb n stairs, 1 or 2 at a time."
+  },
+  "use": [
+   "Count the ways, or find the best value",
+   "The same small question returns again and again"
+  ],
+  "avoid": [
+   "You must list every solution",
+   "The small questions never repeat"
+  ],
+  "words": [
+   [
+    "State",
+    "What you must know to continue"
+   ],
+   [
+    "Transition",
+    "How one answer is made from smaller ones"
+   ],
+   [
+    "Memo",
+    "A place to save answers"
+   ],
+   [
+    "Base case",
+    "A question with an obvious answer"
+   ]
+  ],
+  "remember": [
+   "Say the state in one sentence",
+   "Cost = number of states x work for each",
+   "Start with recursion, then add a memo"
+  ]
+ },
+ "dp2": {
+  "race": {
+   "a": [
+    "Try every subsequence",
+    "exp"
+   ],
+   "b": [
+    "Fill an n by n table",
+    "n2"
+   ],
+   "ns": [
+    5,
+    10,
+    20,
+    30,
+    40
+   ],
+   "note": "Common subsequence of two texts with n letters."
+  },
+  "use": [
+   "Comparing two texts",
+   "Choosing items within a limit",
+   "Up to about 20 items in any order"
+  ],
+  "avoid": [
+   "Huge inputs: a full table does not fit"
+  ],
+  "words": [
+   [
+    "Subsequence",
+    "Items in order, gaps allowed"
+   ],
+   [
+    "Knapsack",
+    "Choose items without passing a limit"
+   ],
+   [
+    "Bitmask",
+    "A set stored in one number"
+   ]
+  ],
+  "remember": [
+   "Two texts: look at the last letters",
+   "Interval: ask what happens last",
+   "0/1 knapsack: loop from high to low"
+  ]
+ },
+ "bits": {
+  "race": {
+   "a": [
+    "Check flags one at a time",
+    "n"
+   ],
+   "b": [
+    "Check 64 flags at once",
+    "div64"
+   ]
+  },
+  "use": [
+   "Many yes/no flags",
+   "Small sets as one number",
+   "Pairs that cancel out"
+  ],
+  "avoid": [
+   "Clear code matters more than a few bytes"
+  ],
+  "words": [
+   [
+    "Bit",
+    "A single 0 or 1"
+   ],
+   [
+    "XOR",
+    "1 if the two bits are different"
+   ],
+   [
+    "AND",
+    "1 only if both bits are 1"
+   ],
+   [
+    "Mask",
+    "A number used to select bits"
+   ]
+  ],
+  "remember": [
+   "x ^ x = 0 and x ^ 0 = x",
+   "`x & (x - 1)` removes the lowest 1 bit",
+   "Always use brackets with bit operators"
+  ]
+ },
+ "strings": {
+  "race": {
+   "a": [
+    "Start again after each mismatch",
+    "quarter2"
+   ],
+   "b": [
+    "KMP",
+    "n3x"
+   ],
+   "note": "Worst case, with a pattern half as long as the text."
+  },
+  "use": [
+   "Long texts, streams, or hostile input",
+   "Many patterns at once"
+  ],
+  "avoid": [
+   "Normal short searches: use the library"
+  ],
+  "words": [
+   [
+    "Pattern",
+    "The word you search for"
+   ],
+   [
+    "Prefix and suffix",
+    "The start and the end of a text"
+   ],
+   [
+    "Rolling hash",
+    "A number for a window that is quick to update"
+   ]
+  ],
+  "remember": [
+   "KMP never moves back in the text",
+   "The table says how many letters you can keep",
+   "A hash match must be checked"
+  ]
+ },
+ "prob": {
+  "race": {
+   "a": [
+    "Store every 8-byte id",
+    "n8x"
+   ],
+   "b": [
+    "HyperLogLog, about 0.8% error",
+    "c12288"
+   ],
+   "unit": "bytes",
+   "note": "Counting different visitors."
+  },
+  "use": [
+   "Huge streams with little memory",
+   "A cheap check before a slow one"
+  ],
+  "avoid": [
+   "Money, security or legal counts",
+   "Small data: just store it"
+  ],
+  "words": [
+   [
+    "False positive",
+    "It says yes, but the truth is no"
+   ],
+   [
+    "Sketch",
+    "A small summary of a large stream"
+   ],
+   [
+    "Bloom filter",
+    "A set that may say yes by mistake, but never no"
+   ]
+  ],
+  "remember": [
+   "Bloom filter: no is certain, yes is probable",
+   "HyperLogLog counts different items",
+   "Always ask what a wrong answer costs"
+  ]
+ },
+ "scale": {
+  "race": {
+   "a": [
+    "hash % servers",
+    "ten11"
+   ],
+   "b": [
+    "Consistent hashing",
+    "one11"
+   ],
+   "unit": "keys moved",
+   "note": "Going from 10 servers to 11."
+  },
+  "use": [
+   "Data or traffic is too large for one machine"
+  ],
+  "avoid": [
+   "One machine is enough. Check the numbers first"
+  ],
+  "words": [
+   [
+    "Shard",
+    "One part of the data, on one machine"
+   ],
+   [
+    "Hot key",
+    "One key that gets too much traffic"
+   ],
+   [
+    "Lock",
+    "Lets one thread in at a time"
+   ],
+   [
+    "Latency",
+    "How long one request takes"
+   ]
+  ],
+  "remember": [
+   "Estimate first, then design",
+   "Choose the split by the most important query",
+   "Plan for hot keys and lost machines"
+  ]
+ }
+}
