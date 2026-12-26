@@ -48,3 +48,5 @@ No test can show this. Ask three to five people who do not know the topic:
 4. Watch them solve the first easy problem.
 
 If two people stop at the same place, change that place. Every page also has a link "Something unclear? Tell us", which opens a GitHub issue.
+
+To check every page in a browser (script errors and sideways overflow at five widths), run `python3 -m http.server 8765` and open `http://localhost:8765/tests/pages.html`.

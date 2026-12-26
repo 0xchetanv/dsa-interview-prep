@@ -10,21 +10,24 @@
 <meta name="claude:search" content="A self-study course for data structures, algorithms, object design, networking and cloud interviews at senior to principal level. One in-depth page for each of 158 topics: data structures and algorithms from arrays to max flow, Bloom filters and rate limiting, the SOLID principles, the 23 classic design patterns, and later ones such as dependency injection and circuit breaker, then networking, software-defined networking, and AWS, Azure and Google Cloud side by side. Each page has the concept, a step-by-step animation, the problem it solves, when and why to use it, pros and cons, worked examples with tested Python code, critical thinking questions, interview questions and FAQs. Also has practice problems, flashcards, a timed mock interview, a pattern finder and study plans.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Figtree:wght@400;500;600;700;800&display=swap">
 <style>
 /*CSS*/
 </style>
 </head>
 <body>
+<button class="skip" data-a="skip">Skip to content</button>
 <header>
-  <a class="brand" href="#map">DSA interview prep</a>
-  <nav class="scroll" id="nav" aria-label="Main">
-    <a href="#map">Map</a><a href="#practice">Practice</a><a href="#cards"><span>Flash</span>cards</a><a href="#mock">Mock<span> interview</span></a><a href="#finder"><span>Pattern </span>finder</a><a href="#plan"><span>Study </span>plan</a>
-  </nav>
-  <input id="search" type="search" placeholder="Search" aria-label="Search topics and questions" autocomplete="off">
+  <button class="menubtn" data-a="menu" aria-label="Menu"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <a class="brand" href="#map">DSA<span> interview prep</span></a>
+  <div class="find"><input id="search" type="search" placeholder="Search" aria-label="Search topics and questions" autocomplete="off"><kbd aria-hidden="true">/</kbd><div id="results" hidden></div></div>
+  <button class="themebtn" data-a="theme" aria-label="Switch between light and dark"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16M12 4v16M12 8h6M12 12h8M12 16h6"/></svg></button>
 </header>
-<div id="results" hidden></div>
+<div class="shell">
+<nav class="side" id="rail" aria-label="Site"></nav>
 <main id="view" tabindex="-1"></main>
+</div>
+<nav id="tabs" aria-label="Main"></nav>
 <script type="application/json" id="data">/*DATA*/</script>
 <script>
 /*VIZ*/
