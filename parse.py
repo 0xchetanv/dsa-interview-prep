@@ -56,7 +56,7 @@ def starter(code):
             out.append(f"def {n.name}({ast.unparse(n.args)}):\n    # write your code here\n    pass")
         elif isinstance(n, ast.ClassDef):
             methods = [m for m in n.body if isinstance(m, ast.FunctionDef)]
-            if len(methods) == 1 and methods[0].name == "__init__" and len(tree.body) > 1:
+            if not methods or len(methods) == 1 and methods[0].name == "__init__" and len(tree.body) > 1:
                 out.append(text(n))
             else:
                 out.append(f"class {n.name}:\n" + "\n\n".join(
@@ -151,6 +151,14 @@ GROUPS = [
     ("Algorithms", "Text algorithms", "pink", "strings rabinkarp ahocorasick palindrome"),
     ("Algorithms", "Bits, numbers and chance", "ink", "bits numbers reservoir geometry"),
     ("Large systems", "Structures at scale", "red", "ring ratelimit concurrent scale"),
+    ("Software design", "Basics of good design", "amber", "oop coupling compose simple demeter"),
+    ("Software design", "SOLID", "blue", "solid srp ocp lsp isp dip"),
+    ("Software design", "Creational patterns", "red", "factorymethod abstractfactory builder prototype singleton"),
+    ("Software design", "Structural patterns", "green", "adapter bridge composite decorator facade flyweight proxy"),
+    ("Software design", "Behavioral patterns", "violet",
+     "chain command interpreter iterator mediator memento observer state strategy template visitor"),
+    ("Software design", "Later patterns", "pink", "di repository mvc breaker"),
+    ("Software design", "Design interviews", "ink", "lld"),
 ]
 QUIZ_MOVES = {("windows", 1): "twoptr", ("lists", 0): "fastslow", ("stacks", 0): "monostack", ("stacks", 1): "queue",
               ("btrees", 1): "lsm", ("ranges", 0): "fenwick", ("ranges", 1): "prefix", ("paths", 1): "bellman",
@@ -195,11 +203,55 @@ def load_deep():
     return pages
 
 
+DESIGN_PARTS = {"What is it?", "Flow", "Concept", "Under the hood", "Problem", "Why", "Pros and cons", "Worked example",
+                "Code", "Questions", "Critical thinking", "FAQ", "Quiz"}
+
+
+def parse_flow(text):
+    """The calls between objects. First line: the names. Then 'A > B: call :: what happens', or '->' for an answer."""
+    names, *lines = text.strip().splitlines()
+    names, steps = [n.strip() for n in names.split(",")], []
+    for line in lines:
+        a, sign, b, call, note = re.fullmatch(r"(.+?) (->|>) (.+?): (.+?) :: (.+)", line).groups()
+        assert len(call) <= 30, ("call is too long for the picture", call)
+        steps.append([names.index(a), names.index(b), call, note, int(sign == "->")])
+    assert 2 <= len(names) <= 5 and len(steps) > 2, names
+    return {"names": names, "steps": steps}
+
+
+def load_design():
+    """Reads design/*.md. One block holds a whole page: explanation, deep part, animation, quiz and problems."""
+    pages, texts = [], {}
+    for path in sorted((ROOT / "design").glob("*.md")):
+        for name, block in blocks_of(path):
+            head, *parts = re.split(r"^## ", block, flags=re.M)
+            page = {"id": name, **{k.strip(): v.strip() for k, v in (l.split(":", 1) for l in head.strip().splitlines())}}
+            parts = {t.strip(): x.strip() for t, x in (p.split("\n", 1) for p in parts)}
+            own = parts.pop("Practice", "")
+            assert set(parts) == DESIGN_PARTS, (name, set(parts) ^ DESIGN_PARTS)
+            first, *more = re.split(r"^### ", parts.pop("What is it?"), flags=re.M)
+            texts[name] = {"like": page.pop("like"), "real": page.pop("real"),
+                           "explain": [["What is it?", first.strip()], *([x.strip() for x in m.split("\n", 1)] for m in more)]}
+            page["flow"], page["own_quiz"] = parse_flow(parts.pop("Flow")), parse_quiz(parts.pop("Quiz"))
+            page["own_problems"] = [parse_problem(p) for p in re.split(r"^### ", own, flags=re.M)[1:]]
+            page["words"] = [[x.strip() for x in w.split("=", 1)] for w in page["words"].split(";")]
+            page["viz"] = "flow-" + name
+            for k in ("Questions", "Critical thinking", "FAQ"):
+                page[k] = qa_items(parts.pop(k))
+                assert page[k], (name, k)
+            found = re.search(r"```python\n(.*?)\n```", parts["Code"], re.S)
+            page["code"], page["code_intro"] = found.group(1), parts["Code"].replace(found.group(0), "").strip()
+            page["deep"] = parts
+            pages.append(page)
+    return pages, texts
+
+
 def load_pages():
     """One page per structure or algorithm: the lesson (if any) joined with its deep part."""
     lessons = {l["id"]: l for l in load_lessons()}
     problems = {p["name"]: p for l in lessons.values() for p in l["problems"]}
-    deep = load_deep()
+    design, design_texts = load_design()
+    deep = load_deep() + design
     split = lambda v: [x.strip() for x in v.split(";") if x.strip()]
     taken = {}
     for d in deep:                                   # questions that move to another page
@@ -232,8 +284,11 @@ def load_pages():
         page["qa"] += [{**q, "id": f"{d['id']}:q{i}"} for i, q in enumerate(d["Questions"])]
         page["problems"] = ([problems[n] for n in split(d["problems"])] if "problems" in d
                             else [p for p in base.get("problems", []) if p["name"] not in named])
+        if "flow" in d:
+            page.update(flow=d["flow"], aka=d["aka"], quiz=d["own_quiz"])
+            page["easy"]["words"] = d["words"]
         pages.append(page)
-    texts = load_explain()
+    texts = {**load_explain(), **design_texts}
     assert set(texts) == {p["id"] for p in pages}, set(texts) ^ {p["id"] for p in pages}
     for p in pages:
         assert set(texts[p["id"]]) == {"explain", "like", "real"}, (p["id"], "explanation is not complete")
@@ -254,5 +309,7 @@ def load_pages():
     assert sorted(used) == sorted(f"{l}:{i}" for l, v in lessons.items() for i in range(len(v["qa"]))), "a question was lost"
     placed = [x["name"] for p in pages for x in p["problems"]]
     assert sorted(placed) == sorted(problems), (set(problems) - set(placed), [x for x in placed if placed.count(x) > 1])
+    for d in design:
+        index[d["id"]]["problems"] = d["own_problems"]
     add_practice(pages)
     return pages

@@ -170,7 +170,8 @@ def main():
                      **({"other": p["other"]} if "other" in p else {})} for p in l["problems"]]
         m = measured.get(l["id"])
         lessons.append({**{k: l[k] for k in ("id", "title", "group", "kind", "summary")},
-                        "short": l["short"] or extras["short"][l["id"]], "aka": extras["aka"].get(l["id"], ""),
+                        "short": l["short"] or extras["short"][l["id"]], "aka": l.get("aka") or extras["aka"].get(l["id"], ""),
+                        **({"flow": {"names": l["flow"]["names"], "steps": [[a, b, c, inline(n), r] for a, b, c, n, r in l["flow"]["steps"]]}} if "flow" in l else {}),
                         "viz": [v.strip() for v in l["viz"].split(",") if v.strip()], "easy": easy(opener), "explain": [[inline(t), explain(b)] for t, b in l["explain"]],
                         "like": inline(l["like"]), "real": inline(l["real"]), "sources": sources.get(l["id"], []), **blocks(l),
                         "measured": m and {**{k: inline(m[k]) for k in ("what", "say")}, "table": table(
@@ -183,7 +184,7 @@ def main():
     known = {l["id"] for l in lessons}
     asked = extras["asked"]["very"] + extras["asked"]["often"]
     assert len(asked) == len(set(asked)) and set(asked) <= set(known)
-    for plan, weeks in extras["plans"].items():  # no plan may miss a topic that is asked very often
+    for plan, weeks in ((k, v) for k, v in extras["plans"].items() if not k.startswith("Design")):  # no plan may miss a topic that is asked very often
         assert set(extras["asked"]["very"]) <= {i for w in weeks for i in w[1]}, plan
     assert all(c[2] in known for c in extras["clues"]) and all(i in known for p in extras["plans"].values() for w in p for i in w[1])
     data = {"groups": [[section, name, colour] for section, name, colour, _ in GROUPS], "lessons": lessons, "languages": re.sub(r"(</?)h3>", r"\1h2>", markdown((ROOT / "site/languages.md").read_text(encoding="utf-8"))),

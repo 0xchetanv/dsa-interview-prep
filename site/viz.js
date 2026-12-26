@@ -288,6 +288,13 @@ function drawNet({names, es, nc, arrow, ends}) {
     return `<g class="ln ${c}"><path d="M${x} ${y}Q${mx} ${my} ${ex - (arrow ? vx * 6 : 0)} ${ey - (arrow ? vy * 6 : 0)}"/>${arrow ? `<polygon points="${ex},${ey} ${ex - vx * 13 - vy * 7},${ey - vy * 13 + vx * 7} ${ex - vx * 13 + vy * 7},${ey - vy * 13 - vx * 7}"/>` : ''}${w === '' ? '' : `<text x="${lx}" y="${ly + 5}">${esc(w)}</text>`}</g>`; };
   return `<svg class="tree net" style="width:${W}px;max-width:max(100%,${W * .72 | 0}px)" viewBox="0 0 ${W} ${H}" role="img" aria-label="Network with ${n} nodes">${es.map(line).join('')}${names.map(x => `<g class="nd ${nc[x] || ''}" data-n="${esc(x)}"><circle cx="${P[x][0]}" cy="${P[x][1]}" r="20"/><text x="${P[x][0]}" y="${P[x][1] + 5}">${esc(x)}</text></g>`).join('')}</svg>`;
 }
+/* Calls between objects. Time runs from top to bottom. */
+function drawSeq({names, steps, k}) {
+  const C = 128, W = names.length * C, top = 50, X = i => (i + .5) * C, H = top + 24 + steps.length * 46, now = steps[k - 1] || [];
+  return `<svg class="seq" style="min-width:${names.length * 92}px;max-width:${W * 1.1}px" viewBox="0 0 ${W} ${H}" role="img" aria-label="${names.length} objects, ${k} of ${steps.length} calls">` + names.map((n, i) => `<g class="${now[1] === i ? 'hot' : now[0] === i ? 'on' : ''}"><line x1="${X(i)}" y1="${top - 8}" x2="${X(i)}" y2="${H - 6}"/><rect x="${X(i) - 60}" y="6" width="120" height="36" rx="8"/><text x="${X(i)}" y="29">${esc(n)}</text></g>`).join('')
+    + steps.slice(0, k).map(([a, b, call, , back], i) => { const y = top + 34 + i * 46, x1 = X(a), x2 = X(b), d = Math.sign(b - a), half = call.length * 3.95 + 6, mid = Math.min(W - half, Math.max(half, a === b ? x1 + 44 + half : (x1 + x2) / 2)), c = `call${back ? ' back' : ''}${i === k - 1 ? ' now' : ''}`;
+      return a === b ? `<g class="${c}"><path d="M${x1} ${y - 12}h34v18h-26"/><polygon points="${x1 + 2},${y + 6} ${x1 + 12},${y + 1} ${x1 + 12},${y + 11}"/><text x="${mid}" y="${y + 1}">${esc(call)}</text></g>` : `<g class="${c}"><path d="M${x1} ${y}L${x2 - d * 9} ${y}"/><polygon points="${x2 - d},${y} ${x2 - d * 11},${y - 5} ${x2 - d * 11},${y + 5}"/><text x="${mid}" y="${y - 8}">${esc(call)}</text></g>`; }).join('') + '</svg>';
+}
 function drawFrame(f) {
   let h = '';
   if (f.tree && f.tree.length) {
@@ -295,6 +302,7 @@ function drawFrame(f) {
     h += `<svg class="tree" style="width:${W}px;max-width:max(100%,${W * .72 | 0}px)" viewBox="0 0 ${W} ${58 + D * 58}" role="img" aria-label="Tree with ${f.tree.length} nodes">` + f.tree.filter(n => n.i).map(n => { const [x, y] = pos(n.i), [X, Y] = pos((n.i - 1) >> 1); return `<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}"/>`; }).join('') + f.tree.map(n => { const [x, y] = pos(n.i); return `<g class="${n.c}" data-i="${n.i}" data-v="${esc(n.v)}"><circle cx="${x}" cy="${y}" r="20"/><text x="${x}" y="${y + 5}">${esc(n.v)}</text></g>`; }).join('') + '</svg>';
   }
   if (f.graph) h += drawNet(f.graph);
+  if (f.seq) h += drawSeq(f.seq);
   return h + (f.rows || []).map(r => `<div class="vr" data-l="${esc(r.label)}">${r.label ? `<b>${esc(r.label)}</b>` : ''}<div>${r.cells.map(c => `<span>${r.cells.some(x => x.p) ? `<span class="pt">${c.p.split(' ').map(n => n && `<i data-n="${esc(n)}">${esc(n)}</i>`).join(' ')}</span>` : ''}<span class="cell ${c.c}">${esc(c.t)}</span></span>`).join('')}</div></div>`).join('');
 }
 

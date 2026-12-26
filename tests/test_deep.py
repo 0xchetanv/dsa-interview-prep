@@ -1600,7 +1600,7 @@ def _(g):
 
 def main():
     random.seed(2024)
-    need = {i for i, p in PAGES.items() if p["code"]}
+    need = {i for i, p in PAGES.items() if p["code"] and not p.get("flow")}  # tests/test_design.py runs the design pages
     assert set(TESTS) == need, (need - set(TESTS), set(TESTS) - need)
     bad, only = 0, sys.argv[1:]
     def late(*_):

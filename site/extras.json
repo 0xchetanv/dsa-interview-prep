@@ -411,6 +411,84 @@
    "Cross product, convex hull",
    "geometry",
    "One exact formula, no angles"
+  ],
+  [
+   "Several ways to do one step: prices, sorting, routes",
+   "Strategy",
+   "strategy",
+   "Each way is an object or a function, chosen from outside"
+  ],
+  [
+   "The same call means something else in each phase",
+   "State",
+   "state",
+   "Order, ticket, elevator: draw the table of states first"
+  ],
+  [
+   "Many parts must react when something happens",
+   "Observer",
+   "observer",
+   "The sender keeps a list and knows nobody by name"
+  ],
+  [
+   "Undo, redo, or actions that wait in a queue",
+   "Command",
+   "command",
+   "The action becomes an object with do and undo"
+  ],
+  [
+   "Go back to an earlier state, and there is no simple opposite",
+   "Memento",
+   "memento",
+   "The object makes a photo of itself"
+  ],
+  [
+   "Groups in groups, and one question for all",
+   "Composite",
+   "composite",
+   "A group asks its children and joins the answers"
+  ],
+  [
+   "Extras that can be combined freely: log, cache, retry",
+   "Decorator",
+   "decorator",
+   "Layers with the same interface"
+  ],
+  [
+   "A library does not fit your interface",
+   "Adapter",
+   "adapter",
+   "Translate names, units and errors in one place"
+  ],
+  [
+   "Which class is created depends on a setting",
+   "Factory method",
+   "factorymethod",
+   "The class name stands in one place"
+  ],
+  [
+   "Checks one after the other, and each may stop",
+   "Chain of responsibility",
+   "chain",
+   "Cheap checks first, and always an answer at the end"
+  ],
+  [
+   "Load later, check rights, or hide the network",
+   "Proxy",
+   "proxy",
+   "A stand-in with the same calls"
+  ],
+  [
+   "Another service fails again and again",
+   "Circuit breaker",
+   "breaker",
+   "Stop asking for a while, and answer at once"
+  ],
+  [
+   "\"Design a parking lot\" or another object design task",
+   "Object design interview",
+   "lld",
+   "Ask, objects, rules, code, extend"
   ]
  ],
  "plans": {
@@ -531,7 +609,13 @@
      "ring",
      "ratelimit",
      "concurrent",
-     "scale"
+     "scale",
+     "solid",
+     "strategy",
+     "observer",
+     "factorymethod",
+     "decorator",
+     "lld"
     ]
    ]
   ],
@@ -673,7 +757,8 @@
      "btrees",
      "prob",
      "ring",
-     "scale"
+     "scale",
+     "solid"
     ]
    ],
    [
@@ -683,6 +768,77 @@
      "lru",
      "greedy",
      "unionfind"
+    ]
+   ]
+  ],
+  "Design in 2 weeks": [
+   [
+    "Days 1-2: basics of good design",
+    [
+     "oop",
+     "coupling",
+     "compose",
+     "simple",
+     "demeter"
+    ]
+   ],
+   [
+    "Days 3-5: SOLID",
+    [
+     "solid",
+     "srp",
+     "ocp",
+     "lsp",
+     "isp",
+     "dip"
+    ]
+   ],
+   [
+    "Days 6-8: the patterns you meet most",
+    [
+     "strategy",
+     "observer",
+     "factorymethod",
+     "decorator",
+     "adapter",
+     "facade",
+     "state",
+     "di"
+    ]
+   ],
+   [
+    "Days 9-11: more patterns",
+    [
+     "singleton",
+     "builder",
+     "proxy",
+     "composite",
+     "command",
+     "iterator",
+     "template",
+     "chain"
+    ]
+   ],
+   [
+    "Days 12-13: rarer ones, and patterns for large programs",
+    [
+     "abstractfactory",
+     "prototype",
+     "bridge",
+     "flyweight",
+     "mediator",
+     "memento",
+     "interpreter",
+     "visitor",
+     "repository",
+     "mvc",
+     "breaker"
+    ]
+   ],
+   [
+    "Day 14: a whole design interview",
+    [
+     "lld"
     ]
    ]
   ]
