@@ -181,9 +181,13 @@ def main():
     ids = [p["id"] for l in lessons for p in l["problems"]]
     assert len(ids) == len(set(ids)), "two problems share a name"
     known = {l["id"] for l in lessons}
+    asked = extras["asked"]["very"] + extras["asked"]["often"]
+    assert len(asked) == len(set(asked)) and set(asked) <= set(known)
+    for plan, weeks in extras["plans"].items():  # no plan may miss a topic that is asked very often
+        assert set(extras["asked"]["very"]) <= {i for w in weeks for i in w[1]}, plan
     assert all(c[2] in known for c in extras["clues"]) and all(i in known for p in extras["plans"].values() for w in p for i in w[1])
     data = {"groups": [[section, name, colour] for section, name, colour, _ in GROUPS], "lessons": lessons, "languages": re.sub(r"(</?)h3>", r"\1h2>", markdown((ROOT / "site/languages.md").read_text(encoding="utf-8"))),
-            "harness": (ROOT / "site/harness.py").read_text(encoding="utf-8"), **{k: extras[k] for k in ("clues", "plans", "rubric")}}
+            "harness": (ROOT / "site/harness.py").read_text(encoding="utf-8"), **{k: extras[k] for k in ("clues", "plans", "rubric", "asked")}}
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     page = (ROOT / "site/template.html").read_text(encoding="utf-8")
     for mark, text in (("/*CSS*/", (ROOT / "site/style.css").read_text(encoding="utf-8")),

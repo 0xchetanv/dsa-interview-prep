@@ -617,11 +617,13 @@
   ],
   "1 week": [
    [
-    "Day 1: method and hashing",
+    "Day 1: method, arrays and hashing",
     [
      "method",
      "complexity",
      "arrays",
+     "matrix",
+     "text",
      "prefix",
      "hashing",
      "hashset"
@@ -657,8 +659,9 @@
     ]
    ],
    [
-    "Day 5: dynamic programming",
+    "Day 5: recursion and dynamic programming",
     [
+     "backtracking",
      "dp1",
      "knapsack",
      "dp2"
@@ -747,5 +750,41 @@
   "euler": "Hierholzer, every edge once",
   "digitdp": "count numbers up to N",
   "geometry": "convex hull, cross product"
+ },
+ "asked": {
+  "very": [
+   "arrays",
+   "text",
+   "matrix",
+   "hashing",
+   "lru",
+   "trees",
+   "graphs",
+   "prefix",
+   "twoptr",
+   "windows",
+   "bsearch",
+   "sorting",
+   "backtracking",
+   "bfs",
+   "dfs"
+  ],
+  "often": [
+   "lists",
+   "hashset",
+   "stacks",
+   "queue",
+   "heaps",
+   "tries",
+   "unionfind",
+   "fastslow",
+   "monostack",
+   "sweep",
+   "quickselect",
+   "greedy",
+   "topo",
+   "dp1",
+   "knapsack"
+  ]
  }
 }
